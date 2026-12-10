@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMP Interactive Masterplan</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:300;src:url(../assets/brand/fonts/Montserrat-Light.ttf)}
+@font-face{font-family:Montserrat;font-weight:400;src:url(../assets/brand/fonts/Montserrat-Regular.ttf)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(../assets/brand/fonts/Montserrat-Medium.ttf)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(../assets/brand/fonts/Montserrat-SemiBold.ttf)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(../assets/brand/fonts/Montserrat-Bold.ttf)}
+@font-face{font-family:Garamond;font-weight:400;src:url(../assets/brand/fonts/AGaramondPro-Regular.otf)}
+@font-face{font-family:Garamond;font-weight:400;font-style:italic;src:url(../assets/brand/fonts/AGaramondPro-Italic.otf)}
+@font-face{font-family:Garamond;font-weight:700;src:url(../assets/brand/fonts/AGaramondPro-Bold.otf)}
+
+:root{
+  --navy:#151F6D; --ink:#000000; --muted:#6E6A66;
+  --gold:#775E37; --gold-soft:#F3F3F4; --line:#E4E4E7; --bg:#FFFFFF; --soft:#F3F3F4;
+  --res:#0B351F; --ret:#775E37; --off:#151F6D; --ame:#000000;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:Montserrat,system-ui,sans-serif;color:var(--ink)}
+body{display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
+.ar{font-family:'The Sans Arabic','TheSansArabic','Geeza Pro',sans-serif;direction:rtl;unicode-bidi:isolate}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(16px,2.4vw,40px);border-bottom:1px solid var(--line);background:#fff;z-index:40}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand img{height:34px;flex:none}
+.brand .sep{width:1px;height:28px;background:var(--line);flex:none}
+.brand h1{font-size:clamp(15px,1.15vw,19px);font-weight:600;color:var(--navy);letter-spacing:-.2px;white-space:nowrap}
+.brand p{font-size:12px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:999px;flex:none}
+.chip{font-size:13px;font-weight:500;padding:7px 16px;border-radius:999px;color:var(--muted);cursor:pointer;transition:all .25s;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.chip i{width:8px;height:8px;border-radius:50%}
+.chip.on{background:var(--navy);color:#fff}
+
+/* ---------- main: map always fits, never scrolls ---------- */
+main{position:relative;min-height:0;container-type:size;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:1920/1010;width:min((100cqh - 12px) * 1920 / 1010, 100cqw * 1.09);container-type:inline-size}
+.stage img.map{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter .4s;user-select:none}
+.stage.dim img.map{filter:saturate(.6) opacity(.5)}
+.hs{position:absolute;transform:translate(-50%,-50%)}
+
+/* landmarks (hover only) */
+.lm{border-radius:1cqw;cursor:pointer}
+.lm::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(21,31,109,.07);border:1.5px solid rgba(21,31,109,.35);opacity:0;transition:opacity .25s}
+.lm.hover::before{opacity:1}
+.lm.hover{z-index:25}
+.tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,8px) scale(.96);opacity:0;pointer-events:none;
+  background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.08);border:1px solid var(--line);transition:all .25s cubic-bezier(.2,.8,.2,1)}
+.tip.below{bottom:auto;top:calc(100% + 10px);transform:translate(-50%,-8px) scale(.96)}
+.tip.left{left:0;transform:translate(0,8px) scale(.96)} .lm.hover .tip.left{transform:translate(0,0)}
+.tip.right{left:auto;right:0;transform:translate(0,8px) scale(.96)} .lm.hover .tip.right{transform:translate(0,0)}
+.lm.hover .tip{opacity:1;transform:translate(-50%,0) scale(1)}
+.tip .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tip .hd{display:flex;align-items:center;gap:9px}
+.tip .en{font-size:14px;font-weight:600;color:var(--navy);white-space:nowrap}
+.tip .ar{font-size:15px;font-weight:600;color:var(--gold);white-space:nowrap}
+.tip .d{display:flex;justify-content:space-between;gap:14px;margin-top:5px;font-size:12px;color:var(--muted);white-space:nowrap}
+.tip .d .ar{font-size:12.5px;font-weight:400;color:var(--muted)}
+.ic{width:28px;height:28px;border-radius:8px;background:var(--gold-soft);display:grid;place-items:center;flex:none}
+.ic svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- annotations ---------- */
+.an{position:absolute;z-index:12;--c:var(--navy)}
+.an .anchor{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:4px solid var(--c);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 45%,transparent);animation:ring 2.4s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 45%,transparent)}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.an svg.leader{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.an svg.leader line{stroke:var(--c);stroke-width:1.6;stroke-dasharray:3 3}
+.an .label{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:6px 12px 6px 6px;cursor:pointer;white-space:nowrap;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.1);border:1px solid var(--line);transition:all .25s cubic-bezier(.2,.8,.2,1)}
+.an .label .ic{width:30px;height:30px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.an .label .ic svg{stroke:var(--c)}
+.an .label b{display:block;font-size:13px;font-weight:600;color:var(--ink);line-height:1.15}
+.an .label small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
+.an.hover .label,.an.active .label{background:var(--c);border-color:var(--c);transform:translate(-50%,-50%) scale(1.06)}
+.an.hover .label b,.an.active .label b,.an.hover .label small,.an.active .label small{color:#fff}
+.an.hover .label .ic,.an.active .label .ic{background:rgba(255,255,255,.16)}
+.an.hover .label .ic svg,.an.active .label .ic svg{stroke:#fff}
+.an.hover,.an.active{z-index:16}
+.an.mute{opacity:.28}
+.an.pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+
+/* ---------- unit popup ---------- */
+.card{position:absolute;width:clamp(290px,22cqw,370px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.08);
+  opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1);z-index:30}
+.card.open{opacity:1;transform:none;pointer-events:auto}
+.card .media{aspect-ratio:2/1;background-size:cover;background-position:center;position:relative;transition:background-image .2s}
+.card .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.72))}
+.card .badge{position:absolute;left:12px;top:12px;z-index:2;background:rgba(255,255,255,.94);color:var(--navy);font-size:11px;font-weight:600;padding:5px 9px;border-radius:7px;display:flex;align-items:center;gap:6px}
+.card .badge i{width:7px;height:7px;border-radius:50%}
+.card .x{position:absolute;right:12px;top:12px;z-index:2;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:15px;color:var(--navy);cursor:pointer}
+.card .ttl{position:absolute;left:14px;bottom:10px;z-index:2;color:#fff}
+.card .ttl h3{font-size:20px;font-weight:600;letter-spacing:-.3px;line-height:1.2}
+.card .ttl p{font-size:12px;opacity:.88}
+.card .body{padding:12px 14px 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat{background:var(--soft);border-radius:10px;padding:8px 10px;min-width:0}
+.stat b{display:block;font-size:13.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:10.5px;color:var(--muted)}
+.cdesc{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.rows{margin-top:8px;border:1px solid var(--line);border-radius:10px}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px}
+.rw+.rw{border-top:1px solid var(--line)}
+.rw b{font-size:13px;color:var(--ink)}
+.rw p{font-size:11.5px;color:var(--muted)}
+.rw .go{font-size:12px;font-weight:600;color:var(--navy);white-space:nowrap}
+.btns{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.lnk{font-size:13px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 4px}
+/* ===== Arrow-fill CTA — the one primary button used everywhere =====
+   pill + label + round arrow chip; on hover the chip floods the pill and the arrow slides through.
+   tones: default = Deep Blue, .w = White (for dark/photo backgrounds). sizes: .l hero, default, .s compact */
+.afb{--h:52px;--c:40px;--ir:6px;--px:26px;--fs:13.5px;--bg:var(--navy);--tx:#fff;--fb:#fff;--ft:var(--navy);
+  position:relative;display:inline-flex;align-items:center;height:var(--h);padding:0 calc(var(--c) + var(--ir) + 16px) 0 var(--px);
+  border-radius:999px;background:var(--bg);color:var(--tx);border:1px solid var(--bg);font-family:inherit;font-size:var(--fs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  white-space:nowrap;overflow:hidden;cursor:pointer;line-height:1;isolation:isolate}
+.afb.w{--bg:#fff;--tx:var(--navy);--fb:var(--navy);--ft:#fff}
+.afb.l{--h:60px;--c:48px;--px:32px;--fs:14px}
+.afb.s{--h:46px;--c:36px;--ir:5px;--px:22px;--fs:12.5px}
+.afb>.afb-l{position:relative;z-index:1}
+.afb>.afb-f{position:absolute;z-index:2;border-radius:999px;background:var(--fb);opacity:0;pointer-events:none;
+  top:calc((100% - var(--c))/2);bottom:calc((100% - var(--c))/2);right:var(--ir);left:calc(100% - var(--ir) - var(--c));
+  transition:top .45s cubic-bezier(.785,.135,.15,.86),bottom .45s cubic-bezier(.785,.135,.15,.86),left .45s cubic-bezier(.785,.135,.15,.86),right .45s cubic-bezier(.785,.135,.15,.86)}
+.afb>.afb-t{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding-left:var(--px);color:var(--ft);opacity:0;pointer-events:none;
+  clip-path:inset(calc((100% - var(--c))/2) var(--ir) calc((100% - var(--c))/2) calc(100% - var(--ir) - var(--c)) round 999px);
+  transition:clip-path .45s cubic-bezier(.785,.135,.15,.86)}
+.afb>.afb-c{position:absolute;z-index:3;right:var(--ir);top:calc((100% - var(--c))/2);width:var(--c);height:var(--c);border-radius:50%;
+  background:var(--fb);color:var(--ft);overflow:hidden;display:block}
+.afb>.afb-c>i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.785,.135,.15,.86),opacity .3s}
+.afb>.afb-c svg{width:calc(var(--c)*.46);height:calc(var(--c)*.46);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.afb>.afb-c>i.afb-i{transform:translateX(-120%) scale(0);opacity:0}
+.afb:hover>.afb-f,.afb.hov>.afb-f{opacity:1;top:0;bottom:0;left:0;right:0}
+.afb:hover>.afb-t,.afb.hov>.afb-t{opacity:1;clip-path:inset(0 0 0 0 round 999px)}
+.afb:hover>.afb-c>i.afb-i,.afb.hov>.afb-c>i.afb-i{transform:none;opacity:1}
+.afb:hover>.afb-c>i.afb-o,.afb.hov>.afb-c>i.afb-o{transform:translateX(70%) scale(0);opacity:0}
+
+
+/* ---------- map actions ---------- */
+.gmaps{position:absolute;right:clamp(12px,1.4vw,28px);bottom:clamp(10px,1.4vh,24px);z-index:20;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);text-decoration:none;
+  font-size:13.5px;font-weight:600;padding:10px 16px 10px 12px;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 26px -12px rgba(0,0,0,.35);transition:box-shadow .2s,transform .2s}
+.gmaps:hover{box-shadow:0 14px 30px -10px rgba(0,0,0,.4);transform:translateY(-1px)}
+.gmaps svg{width:22px;height:22px;flex:none}
+
+@media (max-width:900px){ .brand p,.brand .sep{display:none} .chip{padding:6px 10px;font-size:12px} .an .label small{display:none} }
+
+/* fake cursor for recording only */
+#cursor{position:fixed;left:0;top:0;width:26px;height:26px;z-index:999;pointer-events:none;transform:translate(-100px,-100px);display:none}
+#cursor svg{width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#cursor .clk{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);opacity:0}
+#cursor.click .clk{animation:clk .5s ease-out}
+@keyframes clk{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+.intro{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top intro">
+  <div class="brand">
+    <img src="../assets/brand/logo-blue.png" alt="dmp">
+    <div class="sep"></div>
+    <div>
+      <h1>Interactive Masterplan</h1>
+      <p>Downtown · New Administrative Capital</p>
+    </div>
+  </div>
+  <div class="chips" id="chips">
+    <div class="chip on" data-f="all">All</div>
+    <div class="chip" data-f="res"><i style="background:var(--res)"></i>Residential</div>
+    <div class="chip" data-f="ret"><i style="background:var(--ret)"></i>Retail</div>
+    <div class="chip" data-f="off"><i style="background:var(--off)"></i>Offices & Clinics</div>
+    <div class="chip" data-f="ame"><i style="background:var(--ame)"></i>Amenities</div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="stage" id="stage">
+    <img class="map intro" src="assets/masterplan-crop.png" alt="Masterplan of Downtown, New Administrative Capital">
+    <div class="card" id="card">
+      <div class="media" id="cMedia"><div class="badge" id="cBadge"></div><div class="x" id="cClose">×</div>
+        <div class="ttl"><h3 id="cTitle"></h3><p id="cSub"></p></div></div>
+      <div class="body">
+        <div class="stats" id="cStats"></div>
+        <p class="cdesc" id="cDesc"></p>
+        <div class="btns"><a class="afb s" id="cMain" style="width:100%">Request Interest</a></div>
+      </div>
+    </div>
+  </div>
+  <a class="gmaps intro" id="gmaps" target="_blank" rel="noopener"
+     href="https://www.google.com/maps/place/SENET+3+DOWNTOWN/@29.9999293,31.7460143,971m/data=!3m1!1e3!4m12!1m5!3m4!2zMzDCsDAwJzAxLjkiTiAzMcKwNDQnNTAuMyJF!8m2!3d30.000513!4d31.747314!3m5!1s0x1457f39b0cb05483:0x3ae558cab53a31b8!8m2!3d30.0017455!4d31.7441978!16s%2Fg%2F11p11h1534">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 1.5a7.5 7.5 0 0 0-6.2 11.7L12 22.5l6.2-9.3A7.5 7.5 0 0 0 12 1.5z" fill="#34A853"/>
+      <path d="M5.8 13.2 12 22.5l2.6-3.9L8 9.2 5.8 13.2z" fill="#FBBC04"/>
+      <path d="M12 1.5a7.5 7.5 0 0 0-5.3 2.2L12 9l5.3-5.3A7.5 7.5 0 0 0 12 1.5z" fill="#4285F4"/>
+      <path d="M6.7 3.7A7.5 7.5 0 0 0 4.5 9c0 1.5.5 3 1.3 4.2L12 9 6.7 3.7z" fill="#EA4335"/>
+      <path d="M17.3 3.7 12 9l2.6 9.6 3.6-5.4A7.5 7.5 0 0 0 17.3 3.7z" fill="#4285F4" opacity=".0"/>
+      <circle cx="12" cy="9" r="2.7" fill="#fff"/>
+    </svg>
+    Open in Google Maps
+  </a>
+</main>
+
+<div id="cursor"><svg viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6-3.6 6.9L4 2z" fill="#fff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/></svg><div class="clk"></div></div>
+
+<script src="../js/afb.js"></script>
+<script>
+// Coordinates are pixels of the original 1920x1080 masterplan; the displayed image is cropped 50px at the top.
+const MW=1920, MH=1010, OY=50;
+const stage=document.getElementById('stage'), card=document.getElementById('card');
+const pct=(x,y)=>({left:(x/MW*100)+'%',top:((y-OY)/MH*100)+'%'});
+const icons={
+  opera:'<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/>',
+  bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+  gov:'<path d="M3 21h18M5 21V10h14v11M12 3l8 5H4l8-5zM9 14v4M15 14v4"/>',
+  parl:'<path d="M4 21h16M6 21V11M18 21V11M12 11v10M4 11c0-4 4-7 8-7s8 3 8 7z"/>',
+  rail:'<rect x="5" y="4" width="14" height="12" rx="3"/><path d="M5 11h14M8 20l2-4M16 20l-2-4"/>',
+  mosque:'<path d="M4 21V12M20 21V12M7 21v-6a5 5 0 0110 0v6M3 21h18M12 4v3M4 12V9M20 12V9"/>',
+  hotel:'<path d="M3 20V6M3 14h18v6M7 11a2 2 0 110-4 2 2 0 010 4zM11 10h8a2 2 0 012 2v2"/>',
+  data:'<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>',
+  oil:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 01-12 0c0-3.5 3-7 6-11z"/>',
+  bag:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
+  bed:'<path d="M3 18V7M3 13h18v5M21 18v-3M7 13v-2a2 2 0 012-2h3v4"/>',
+  sofa:'<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M2 12a2 2 0 014 0v2h12v-2a2 2 0 014 0v6H2z"/><path d="M5 18v2M19 18v2"/>',
+  villa:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  wave:'<path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+  gym:'<path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>',
+  cart:'<path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+  kids:'<circle cx="12" cy="6" r="2.5"/><path d="M8 21l2-7h4l2 7M7 11l5-2 5 2"/>',
+  office:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>'
+};
+// Landmarks: hover-only context with verified English / Arabic names
+const L=[
+ {id:'opera',x:190,y:82,w:200,h:70,ic:'opera',en:'Opera House',ar:'دار الأوبرا',de:'City of Arts & Culture',da:'مدينة الفنون والثقافة',pos:'below left'},
+ {id:'fin',x:628,y:82,w:300,h:70,ic:'bank',en:'Financial District',ar:'الحي المالي',de:'Banks & financial HQs',da:'مقرات البنوك والمؤسسات المالية',pos:'below'},
+ {id:'gov',x:1120,y:82,w:340,h:70,ic:'gov',en:'Government District',ar:'الحي الحكومي',de:'Ministries & Cabinet HQ',da:'مقر الوزارات ومجلس الوزراء',pos:'below'},
+ {id:'parl',x:1588,y:82,w:240,h:70,ic:'parl',en:'Parliament',ar:'البرلمان',de:'House of Representatives',da:'مبنى مجلس النواب',pos:'below right'},
+ {id:'rail',x:1170,y:148,w:240,h:40,ic:'rail',en:'Monorail Line',ar:'خط المونوريل',de:'Direct link to East Cairo',da:'ربط مباشر بشرق القاهرة',pos:'below'},
+ {id:'data',x:767,y:242,w:210,h:96,ic:'data',en:'Data Center',ar:'مركز البيانات',de:'Computer & tech companies',da:'شركات الكمبيوتر والتكنولوجيا',pos:'below'},
+ {id:'oil',x:1122,y:270,w:120,h:70,ic:'oil',en:'Petroleum Companies',ar:'شركات البترول',de:'Oil & gas sector HQs',da:'مقرات شركات قطاع البترول',pos:'below'},
+ {id:'hotel',x:230,y:300,w:190,h:150,ic:'hotel',en:'Al Masa Hotel',ar:'فندق الماسة',de:'Hotel & conference centre',da:'فندق ومركز مؤتمرات',pos:'left'},
+ {id:'mosque',x:1298,y:480,w:150,h:110,ic:'mosque',en:'Masjid Misr',ar:'مسجد مصر',de:"Egypt's Islamic Cultural Center",da:'مركز مصر الثقافي الإسلامي',pos:''}
+];
+// Annotations: anchor (ax,ay) on the plot, label (lx,ly), all in original map pixels.
+// Images under assets/stock are Unsplash placeholders; data is illustrative concept content.
+const CAT={res:{n:'Residential',c:'var(--res)'},ret:{n:'Retail',c:'var(--ret)'},off:{n:'Offices & Clinics',c:'var(--off)'},ame:{n:'Amenities',c:'var(--ame)'}};
+const A=[
+ {id:'mall',cat:'ret',ax:955,ay:395,lx:1000,ly:315,ic:'bag',t:'Senet Mall',s:'Retail · F&B · Entertainment',img:'assets/stock/mall.jpg',
+   stats:[['G+3','Retail floors'],['120+','Brands'],['24/7','Open']],d:"The district's main retail destination: fashion and lifestyle brands on the lower floors, with a food court and cafés above.",cta:'Explore Stores'},
+ {id:'blvd',cat:'off',ax:1027,ay:440,lx:1185,ly:395,ic:'office',t:'The Boulevard',s:'Offices · Clinics · Retail',img:'assets/g1.jpg',
+   stats:[['G+12','Floors'],['3','Unit types'],['Downtown','Location']],d:'G+12 of retail, medical clinics and administrative offices in the heart of Downtown, steps from the Monorail.',cta:'View Units'},
+ {id:'2br',cat:'res',ax:700,ay:560,lx:540,ly:520,ic:'sofa',t:'2BR Apartments',s:'115 – 135 m² · 2 Beds',img:'assets/stock/2br.jpg',
+   stats:[['115 m²','From'],['2 · 2','Beds · Baths'],['24','Available']],d:'Two-bedroom apartments with open living areas and balconies overlooking the gardens and the central lake.',cta:'View Units'},
+ {id:'3br',cat:'res',ax:610,ay:690,lx:430,ly:690,ic:'bed',t:'3BR Apartments',s:'160 – 190 m² · 3 Beds',img:'assets/stock/3br.jpg',
+   stats:[['160 m²','From'],['3 · 3','Beds · Baths'],['18','Available']],d:'Three-bedroom apartments with corner layouts, generous terraces and penthouse options on the upper levels.',cta:'View Units'},
+ {id:'villas',cat:'res',ax:700,ay:905,lx:500,ly:960,ic:'villa',t:'Villas',s:'Standalone & twin houses',img:'assets/stock/villas.jpg',
+   stats:[['320 m²','From'],['4 · 5','Beds · Baths'],['Private','Garden']],d:'Twin and standalone villas with private gardens, set along quiet streets close to the lake and clubhouse.',cta:'View Villas'},
+ {id:'lake',cat:'ame',ax:790,ay:640,lx:790,ly:800,ic:'wave',t:'The Lake',s:'Central green & water axis',img:'assets/stock/lake.jpg',
+   stats:[['1.2 km','Walking trail'],['Daily','Open'],['Free','Residents']],d:'A 1.2 km lakeside promenade with cafés, shaded seating and a running and cycling loop around the water.',cta:'Explore Amenities'},
+ {id:'gym',cat:'ame',ax:1090,ay:700,lx:1240,ly:760,ic:'gym',t:'Gym & Club',s:'Fitness · Spa · Pool',img:'assets/stock/gym.jpg',
+   stats:[['6 AM','Opens'],['Indoor','& outdoor'],['Spa','Included']],d:'A clubhouse with an indoor and outdoor fitness studio, spa and a pool for adults and kids, open from 6 AM.',cta:'Explore Amenities'},
+ {id:'market',cat:'ret',ax:1176,ay:600,lx:1420,ly:640,ic:'cart',t:'Market',s:'Daily essentials & gold souq',img:'assets/stock/market.jpg',
+   stats:[['5 min','Walk'],['40+','Shops'],['Daily','Open']],d:'A five-minute walk to daily essentials: a fresh market and bakery alongside the traditional gold souq.',cta:'Explore Stores'},
+ {id:'kids',cat:'ame',ax:470,ay:560,lx:330,ly:600,ic:'kids',t:'Kids Area',s:'Play zones & nursery',img:'assets/stock/kids.jpg',
+   stats:[['3','Play zones'],['Safe','Gated'],['Nursery','On site']],d:'Gated play zones for ages 3 to 12, with a nursery and daycare on site for the youngest residents.',cta:'Explore Amenities'}
+];
+
+L.forEach(l=>{
+  const d=document.createElement('div'); d.className='hs lm'; d.id='lm-'+l.id;
+  Object.assign(d.style,pct(l.x,l.y)); d.style.width=(l.w/MW*100)+'%'; d.style.height=(l.h/MH*100)+'%';
+  d.innerHTML=`<div class="tip ${l.pos}">
+    <div class="row"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24">${icons[l.ic]}</svg></div><span class="en">${l.en}</span></div><span class="ar" lang="ar">${l.ar}</span></div>
+    <div class="d"><span>${l.de}</span><span class="ar" lang="ar">${l.da}</span></div></div>`;
+  d.onmouseenter=()=>d.classList.add('hover'); d.onmouseleave=()=>d.classList.remove('hover');
+  stage.appendChild(d);
+});
+
+A.forEach((a,i)=>{
+  const d=document.createElement('div'); d.className='an pop'; d.id='an-'+a.id; d.dataset.cat=a.cat;
+  d.style.setProperty('--c',CAT[a.cat].c); d.style.animationDelay=(0.35+i*0.08)+'s';
+  Object.assign(d.style,pct(a.ax,a.ay));
+  d.innerHTML=`<svg class="leader" width="1" height="1"><line x1="0" y1="0" x2="0" y2="0"/></svg><span class="anchor"></span>
+    <div class="label"><div class="ic"><svg viewBox="0 0 24 24">${icons[a.ic]}</svg></div><div><b>${a.t}</b><small>${a.s}</small></div></div>`;
+  d.querySelector('.label').onmouseenter=()=>d.classList.add('hover');
+  d.querySelector('.label').onmouseleave=()=>d.classList.remove('hover');
+  d.querySelector('.label').onclick=()=>openCard(a);
+  stage.appendChild(d);
+});
+function layoutAnnotations(){
+  const r=stage.getBoundingClientRect(), k=r.width/MW;
+  A.forEach(a=>{
+    const d=document.getElementById('an-'+a.id), dx=(a.lx-a.ax)*k, dy=(a.ly-a.ay)*k;
+    const lab=d.querySelector('.label'); lab.style.left=dx+'px'; lab.style.top=dy+'px';
+    const ln=d.querySelector('line'); ln.setAttribute('x2',dx); ln.setAttribute('y2',dy);
+  });
+}
+layoutAnnotations();
+
+let cur=null;
+function placeCard(){
+  if(!cur) return;
+  const sr=stage.getBoundingClientRect(), mr=document.getElementById('main').getBoundingClientRect();
+  const lab=document.getElementById('an-'+cur.id).querySelector('.label').getBoundingClientRect();
+  const cw=card.offsetWidth, ch=card.offsetHeight, gap=14;
+  let left=lab.right-sr.left+gap;
+  if (sr.left+left+cw > mr.right-8) left=lab.left-sr.left-cw-gap;
+  left=Math.min(Math.max(left, mr.left-sr.left+8), mr.right-sr.left-cw-8);
+  let top=(lab.top+lab.height/2)-sr.top-ch*.5;
+  top=Math.min(Math.max(top, mr.top-sr.top+8), mr.bottom-sr.top-ch-8);
+  card.style.left=left+'px'; card.style.top=top+'px';
+}
+function openCard(a){
+  cur=a;
+  document.querySelectorAll('.an').forEach(e=>e.classList.toggle('active',e.id==='an-'+a.id));
+  document.getElementById('cMedia').style.backgroundImage=`url(${a.img})`;
+  document.getElementById('cBadge').innerHTML=`<i style="background:${CAT[a.cat].c}"></i>${CAT[a.cat].n}`;
+  document.getElementById('cTitle').textContent=a.t;
+  document.getElementById('cSub').textContent=a.s;
+  document.getElementById('cStats').innerHTML=a.stats.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  document.getElementById('cDesc').textContent=a.d;
+  
+  stage.classList.add('dim');
+  card.classList.remove('open'); void card.offsetWidth; placeCard(); card.classList.add('open');
+}
+function closeCard(){cur=null;card.classList.remove('open');stage.classList.remove('dim');document.querySelectorAll('.an').forEach(e=>e.classList.remove('active'))}
+document.getElementById('cClose').onclick=closeCard;
+stage.querySelector('img.map').onclick=closeCard;
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  const f=c.dataset.f; document.querySelectorAll('.an').forEach(e=>e.classList.toggle('mute',f!=='all'&&e.dataset.cat!==f));
+  if(cur&&f!=='all'&&cur.cat!==f) closeCard();
+});
+window.addEventListener('resize',()=>{layoutAnnotations();placeCard()});
+
+// ---- helpers for the video recorder ----
+const center=el=>{const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}};
+window.__an=id=>center(document.querySelector('#an-'+id+' .label'));
+window.__sel=s=>center(document.querySelector(s));
+const cursorEl=document.getElementById('cursor');
+window.__cursor=(x,y)=>{cursorEl.style.display='block';cursorEl.style.transform=`translate(${x-4}px,${y-2}px)`};
+window.__click=()=>{cursorEl.classList.remove('click');void cursorEl.offsetWidth;cursorEl.classList.add('click')};
+</script>
+</body>
+</html>

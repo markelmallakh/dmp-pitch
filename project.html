@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Boulevard, Downtown New Capital | Deyar Misr Properties</title>
+<meta name="description" content="The Boulevard by Deyar Misr Properties: G+12 of retail, clinics and offices in Downtown, New Administrative Capital. Masterplan, unit types, payment plans and location.">
+<meta name="theme-color" content="#151F6D">
+<link rel="icon" href="assets/brand/logo-blue.png">
+<link rel="stylesheet" href="css/dmp.css">
+<style>
+/* ===== scroll camera: the fly-through film, scrubbed by native scroll ===== */
+.cam{position:relative;height:calc(var(--stages) * 140vh + 100vh)}
+.cam .vp{position:sticky;top:0;height:100vh;overflow:hidden;background:#05081f;isolation:isolate}
+.cam #fly{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;background:#05081f url(assets/video/boulevard-flythrough-poster.jpg) center/cover}
+.cam .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,31,.5) 0%,rgba(5,8,31,0) 22%,rgba(5,8,31,0) 48%,rgba(5,8,31,.74) 100%)}
+.cap{position:absolute;left:var(--gut);bottom:clamp(96px,12vh,132px);width:min(560px,46vw);color:#fff;pointer-events:none}
+.cap .lbl{margin-bottom:16px}
+.cap h2{font-size:clamp(30px,1.5vw + 16px,46px);line-height:1.1;letter-spacing:-.035em}
+.cap p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.82);margin-top:14px;max-width:46ch}
+.cap .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.cap .w>i{display:inline-block;font-style:inherit}
+.rail{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:5}
+.rail a{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);padding:6px 0;cursor:pointer;transition:color .2s}
+.rail a i{width:16px;height:1px;background:currentColor;transition:width .35s var(--ease)}
+.rail a:hover,.rail a.on{color:#fff}.rail a.on i{width:34px}
+.side{position:absolute;right:var(--gut);bottom:clamp(96px,12vh,132px);width:300px;padding:18px 20px;border-radius:var(--r-m);background:rgba(10,14,40,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;opacity:0;pointer-events:none}
+.side .lbl{color:var(--beige);display:block;margin-bottom:8px}
+.fr{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;transition:opacity .3s}
+.fr:first-of-type{border-top:0}.fr b{width:44px;font-size:16px;font-weight:500}.fr span{color:rgba(255,255,255,.85)}
+.fr i{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--beige);opacity:0}.fr.on i{opacity:1}.fr:not(.on){opacity:.45}
+.odi{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px}.odi:first-of-type{border-top:0}
+.odi b{font-size:11px;font-weight:600;color:var(--beige);width:20px}
+.unitc h4{font-size:18px;font-weight:500;margin:2px 0 10px}
+.unitc .fx{display:flex;gap:16px;font-size:12.5px;color:rgba(255,255,255,.75)}.unitc .fx b{display:block;font-size:15px;color:#fff;font-weight:500}
+.unitc .ac{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+.unitc .ac span{font-size:12px;color:rgba(255,255,255,.7)}.unitc .ac b{display:block;font-size:16px;font-weight:600}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.14);z-index:6}.prog i{display:block;height:100%;width:0;background:var(--beige)}
+.cue{position:absolute;left:var(--gut);bottom:40px;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.cue i{width:28px;height:1px;background:rgba(255,255,255,.6)}
+
+/* ===== bottom project bar (internal navigation) ===== */
+.pbar{position:fixed;left:50%;bottom:20px;z-index:80;transform:translate(-50%,140%);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 8px;border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);box-shadow:0 20px 50px -24px rgba(14,20,80,.55),0 0 0 1px rgba(14,20,80,.06);transition:transform .45s var(--ease-in)}
+.pbar.show{transform:translate(-50%,0)}
+.pbar .nm{display:flex;align-items:center;gap:10px;padding-right:12px;margin-right:4px;border-right:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--navy);white-space:nowrap}
+.pbar .nm img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.pbar nav{display:flex;gap:2px;position:relative}
+.pbar nav a{font-size:13.5px;font-weight:500;color:var(--muted);padding:9px 13px;border-radius:999px;position:relative;z-index:1;transition:color .2s;white-space:nowrap}
+.pbar nav a:hover{color:var(--ink)}.pbar nav a.on{color:var(--navy)}
+.pbar .ind{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--soft);transition:left .3s var(--ease),width .3s var(--ease)}
+.pbar .afb{margin-left:4px}
+
+/* ===== sections ===== */
+.ovw{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,72px);align-items:center}
+.ovs{aspect-ratio:4/3.9;border-radius:20px}
+.ovs .cut{left:4%;right:4%;top:14%;bottom:-6%;transform:translate3d(calc(var(--mx,0)*10px),0,0)}
+.ovs [data-dn]{position:absolute;left:18px;top:18px;z-index:2}
+.ovs .cap2{position:absolute;right:18px;top:24px;z-index:2;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);transition:color var(--dn)}.ovs.night .cap2{color:var(--beige)}
+.ovw dl{margin-top:28px}
+.mpf{position:relative;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line);height:min(80vh,760px);background:#fff}
+.mpf iframe{width:100%;height:100%;border:0;display:block}
+/* unit types: stacked cards */
+.ustack{position:relative;padding-bottom:40px}
+.uc{position:sticky;height:440px;margin-bottom:28px}
+.uc .ub{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);display:grid;grid-template-columns:1.15fr 1fr;gap:36px;padding:12px 36px 12px 12px;overflow:hidden;transform-origin:50% 0;box-shadow:0 24px 60px -48px rgba(14,20,80,.45)}
+.uc .dim{position:absolute;inset:0;border-radius:var(--r-l);background:var(--navy-d);opacity:0;pointer-events:none;transform-origin:50% 0}
+.gal{position:relative;border-radius:14px;overflow:hidden}
+.gal .strip{position:absolute;inset:0;display:flex;transition:transform .6s var(--ease-io)}
+.gal .strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover}
+.gal .ctr{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:600;color:#fff;padding:6px 11px;border-radius:999px;background:rgba(10,14,40,.5);backdrop-filter:blur(8px)}
+.gal .nv{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}
+.gal .nv button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.gal .nv button:hover{transform:translateY(-1px)}.gal .nv button:active{transform:scale(.94)}
+.gal .nv svg{width:15px;height:15px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.uinf{display:flex;flex-direction:column;padding:26px 0 22px;min-width:0}
+.uinf .loc{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--muted)}
+.chip[aria-pressed="true"] .dot{box-shadow:0 0 0 2px #fff}
+.uinf h3{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:-.03em;margin-top:6px}
+.uinf p{font-size:14.5px;color:var(--muted);margin-top:8px;max-width:44ch}
+.ufx{display:flex;margin-top:22px}.ufx div{padding:0 20px;border-left:1px solid var(--line)}.ufx div:first-child{padding-left:0;border-left:0}
+.ufx b{display:block;font-size:18px;font-weight:500}.ufx span{font-size:12.5px;color:var(--muted)}
+.uact{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
+.uact .pr span{display:block;font-size:12px;color:var(--muted)}.uact .pr b{display:block;font-size:19px;font-weight:600;color:var(--navy)}
+.uact .r{display:flex;gap:10px;align-items:center}
+.cmpb{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,transform 90ms}
+.cmpb:hover{background:#F3F4F9}.cmpb:active{transform:scale(.97)}
+.cmpb .ico{position:relative;width:16px;height:16px}.cmpb .ico svg{position:absolute;inset:0;width:16px;height:16px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .25s}
+.cmpb .s,.cmpb .c{opacity:0}.cmpb.loading .p{opacity:0;transform:scale(.5)}.cmpb.loading .s{opacity:1;animation:spin .8s linear infinite}
+.cmpb.added{background:#E9EBF4}.cmpb.added .p{opacity:0}.cmpb.added .c{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tray{position:fixed;left:50%;bottom:20px;z-index:85;transform:translate(-50%,160%);display:flex;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:999px;background:var(--navy);color:#fff;box-shadow:0 24px 50px -20px rgba(14,20,80,.6);transition:transform .45s var(--ease-in)}
+.tray.show{transform:translate(-50%,0)}
+.tray .tt{font-size:13px;font-weight:600;white-space:nowrap}.tray .tt small{display:block;font-weight:400;font-size:12px;color:rgba(255,255,255,.7)}
+.tray .its{display:flex;gap:6px}.tray .it{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 4px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;white-space:nowrap}
+.tray .it img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.tray .slot{height:36px;padding:0 14px;border-radius:999px;border:1px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:12px;color:rgba(255,255,255,.65);white-space:nowrap}
+/* payment calculator */
+/* payment: the calculator sits on a photo that drifts slower than the page */
+.pay{position:relative;overflow:hidden;padding:clamp(90px,8vw,120px) 0;background:#1B1712}
+.pay-bg{position:absolute;left:0;right:0;top:-7%;bottom:-7%;translate:0 var(--py,0px);will-change:translate}
+.pay-bg img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.pay::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,20,0) 30%,rgba(10,10,20,.35));pointer-events:none}
+.pay .wrap{position:relative;z-index:1;display:flex;justify-content:flex-end}
+.pay .calc{width:min(1010px,100%);grid-template-columns:1fr 360px;border:0;box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
+.calc .ch{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.calc .ch h2{font-size:clamp(26px,1vw + 14px,32px);line-height:1.1;margin:12px 0 8px}
+.calc .ch p{margin:0;font-size:14.5px;color:var(--muted)}
+.pay .calc .ci{gap:20px;padding:30px 34px}.pay .chips{flex-wrap:nowrap}.pay .calc .big{white-space:nowrap}
+@media (max-width:1000px){.pay .calc{grid-template-columns:1fr}}
+.calc{display:grid;grid-template-columns:1fr 400px;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.calc .ci{padding:32px 36px;display:flex;flex-direction:column;gap:24px}
+.calc .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:500;margin-bottom:10px}.calc .row b{color:var(--navy);font-weight:600}
+.price{display:flex;align-items:baseline;gap:8px;height:52px;padding:14px 16px 0;border-radius:12px;background:var(--soft);font-size:20px;font-weight:600}.price small{font-size:13px;color:var(--muted);font-weight:500}
+.rng{position:relative;height:26px;cursor:pointer;touch-action:none}
+.rng .trk{position:absolute;left:0;right:0;top:11px;height:4px;border-radius:4px;background:var(--line)}
+.rng .fil{position:absolute;left:0;top:11px;height:4px;border-radius:4px;background:var(--navy)}
+.rng .th{position:absolute;top:3px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:2px solid var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .15s}
+.rng:hover .th{transform:scale(1.1)}
+.rng-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.calc .co{background:var(--navy);color:#fff;padding:32px;display:flex;flex-direction:column;gap:14px}
+.calc .co .lbl{color:var(--beige)}
+.calc .big{font-family:var(--f-display);font-size:38px;font-weight:700;letter-spacing:-.035em;line-height:1}.calc .big small{font-size:14px;color:rgba(255,255,255,.7);font-weight:400}
+.calc .rows div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px}.calc .rows div span{color:rgba(255,255,255,.72)}
+.calc .rows{border-top:1px solid rgba(255,255,255,.14)}
+.calc .co .afb{margin-top:auto;align-self:flex-start}
+.calc .fine{font-size:11.5px;color:rgba(255,255,255,.55)}
+/* location */
+.loct{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.loct button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;transition:border-color .15s,background .15s,color .15s}
+.loct button b{font-size:14px;font-weight:600}.loct button span{font-size:12px;color:var(--muted)}
+.loct button:hover{border-color:var(--navy)}
+.loct button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}.loct button[aria-selected="true"] span{color:rgba(255,255,255,.75)}
+.lmap{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:1416/746;background:var(--soft)}
+.lmap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease)}
+.lmap img.show{opacity:1}
+.lmap .afb{position:absolute;right:18px;bottom:18px;z-index:2}
+/* interest form */
+.leadg{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.leadg form{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:30px;display:grid;gap:18px}
+.leadg .contact{margin-top:30px;display:grid;gap:10px;max-width:420px}
+.leadg .contact a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:14px;transition:transform .15s,border-color .15s}
+.leadg .contact a:hover{transform:translateY(-2px);border-color:var(--navy)}
+.leadg .contact svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.6;flex:none}
+.leadg .contact a>svg{box-sizing:content-box;padding:10px;border-radius:11px;background:var(--cream)}
+.leadg .contact b{display:block;font-weight:600}.leadg .contact small{color:var(--muted)}
+/* lead form: form on the left, photo on the right */
+.lf2{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);background:#fff}
+.lf{padding:48px 52px;display:flex;flex-direction:column;gap:20px}
+.lf-h h2{margin:12px 0 8px;font-size:clamp(28px,1.2vw + 14px,38px);line-height:1.08}
+.lf-h p{margin:0;color:var(--muted);font-size:15px;max-width:44ch}
+.lf .fl{font-size:13px;font-weight:500}
+.lf-c{display:flex;flex-wrap:wrap;gap:8px}
+.lf-chip{height:42px;padding:0 18px 0 14px;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.lf-chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.lf-chip svg{display:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lf-chip:hover{border-color:#B9BCD3}
+.lf-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.lf-chip[aria-pressed=true] i{display:none}.lf-chip[aria-pressed=true] svg{display:block}
+.lf-r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lf .inp{border-radius:0}.lf textarea.inp{height:92px}
+.lf-s{display:flex;align-items:center;gap:18px;margin-top:4px}.lf-s .note a{color:var(--navy);font-weight:600}
+.lf.sent{justify-content:center;align-items:center}
+.lf-ok{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;margin-bottom:6px}.lf-ok svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lf-img{position:relative;margin:0;overflow:hidden;min-height:100%}
+.lf-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.lf2:hover .lf-img img{transform:scale(1.03)}
+.lf-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,31,0) 55%,rgba(5,8,31,.7))}
+.lf-img figcaption{position:absolute;left:28px;right:28px;bottom:26px;z-index:1;color:#fff;display:flex;flex-direction:column;gap:6px}
+.lf-img small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#E3CFBF}
+.lf-img b{font-size:20px;font-weight:700;line-height:1.2;max-width:22ch}
+@media (max-width:900px){.lf2{grid-template-columns:1fr}.lf-img{min-height:300px;order:-1}.lf{padding:28px 22px}.lf-r{grid-template-columns:1fr}}
+.okmsg{display:none;text-align:center;padding:40px 10px}.okmsg h3{margin:10px 0 6px}
+form.sent>*:not(.okmsg){display:none}form.sent .okmsg{display:block}
+.err{font-size:12px;color:#B42318;display:none}.fld.bad .inp{border-color:#B42318}.fld.bad .err{display:block}
+@media (max-width:1000px){.ovw,.leadg,.calc{grid-template-columns:1fr}.uc .ub{grid-template-columns:1fr;grid-template-rows:200px 1fr}.pbar nav{display:none}.rail{display:none}.cap{width:auto;right:var(--gut)}.side{display:none}}
+</style>
+</head>
+<body data-page="project">
+<header class="hd dark"></header>
+
+<main id="main">
+<!-- The page's moment: the fly-through film, scrubbed by scroll, in four chapters -->
+<section class="cam" id="top" aria-label="Fly-through of The Boulevard">
+  <div class="vp">
+    <canvas id="fly" role="img" aria-label="Fly-through of The Boulevard from the rooftop garden down to the plaza and into the lobby"></canvas>
+    <div class="shade"></div>
+    <div id="caps"></div>
+    <nav class="rail" id="rail" aria-label="Fly-through chapters"></nav>
+    <div class="side" id="floors"><span class="lbl">Floor by floor</span><div id="fl"></div></div>
+    <div class="side" id="outdoor"><span class="lbl">The plaza</span><div id="od"></div></div>
+    <div class="side unitc" id="unit"><span class="lbl">Floors 5–12</span><h4>Administrative offices</h4>
+      <div class="fx"><div><b>60–180 m²</b>Area</div><div><b>3.2 m</b>Ceiling</div><div><b>Open plan</b>Layout</div></div>
+      <div class="ac"><div><span>Starting from</span><b>EGP 7.2M</b></div><a class="afb w s" href="#interest">Request Interest</a></div></div>
+    <div class="cue" id="cue"><i></i>Scroll to fly in</div>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+</section>
+
+<!-- bottom project bar -->
+<div class="pbar" id="pbar">
+  <span class="nm"><img src="assets/img/g1.jpg" alt="">The Boulevard</span>
+  <nav aria-label="On this page"><span class="ind" id="ind"></span>
+    <a href="#overview">Overview</a><a href="#masterplan">Masterplan</a><a href="#units">Unit types</a><a href="#payment">Payment plan</a><a href="#location">Location</a></nav>
+  <a class="afb s" href="#interest">Request Interest</a>
+</div>
+
+<section class="sec tz" id="overview" aria-label="Overview, coming soon">
+  <div class="wrap"><div class="tz-box">
+    <div class="skl" aria-hidden="true"><div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center"><div class="col"><i class="sb pill"></i><i class="sb h"></i><i class="sb h s"></i><i class="sb l"></i><i class="sb l s"></i><div class="row"><i class="sb l xs"></i><i class="sb l xs"></i></div><div class="row"><i class="sb l xs"></i><i class="sb l xs"></i></div><div class="row"><i class="sb l xs"></i><i class="sb l xs"></i></div><div class="row"><i class="sb l xs"></i><i class="sb l xs"></i></div></div><i class="sb img"></i></div></div>
+    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Overview</span><h3>Every great building begins with your vision.</h3><p>Share the story behind this project, and we&rsquo;ll shape it into a page worth visiting.</p></div>
+  </div></div>
+</section>
+
+<section class="sec bg-soft" id="masterplan">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="lbl" data-up>Masterplan</span><h2 data-rise>See what sits around The Boulevard</h2></div>
+      <div><p class="lead" data-up>Click a pin for a place's details. Filter by residential, retail, offices or amenities.</p><a class="tl-link" href="masterplan/index.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px">Open the masterplan full screen</a></div></div>
+    <div class="mpf" data-reveal><iframe src="masterplan/index.html" title="Interactive masterplan of Downtown, New Administrative Capital" loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<section class="sec tz" id="units" aria-label="Unit types, coming soon">
+  <div class="wrap"><div class="tz-box">
+    <div class="skl" aria-hidden="true"><div style="display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;margin-bottom:28px"><i class="sb img"></i><div class="col"><i class="sb pill"></i><i class="sb h s"></i><i class="sb l"></i><i class="sb l s"></i><div class="row"><i class="sb l xs"></i><i class="sb btn"></i></div></div></div><div style="display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;margin-bottom:28px"><i class="sb img"></i><div class="col"><i class="sb pill"></i><i class="sb h s"></i><i class="sb l"></i><i class="sb l s"></i><div class="row"><i class="sb l xs"></i><i class="sb btn"></i></div></div></div></div>
+    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Unit types</span><h3>The right space is one conversation away.</h3><p>Bring us your units and floor plans, and we&rsquo;ll make every space easy to choose.</p></div>
+  </div><div id="ustack" hidden></div></div>
+</section>
+
+<section class="sec pay" id="payment">
+  <div class="pay-bg" aria-hidden="true"><img src="assets/img/payment-bg.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="calc" data-up>
+      <div class="ci">
+        <div class="ch"><span class="lbl">Payment plan</span><h2>Work out your monthly installment</h2><p>Pick a unit type, then move the down payment and the number of years.</p></div>
+        <div><div class="row">Unit type</div><div class="chips" id="cType"></div></div>
+        <div><div class="row">Unit price</div><div class="price"><small>EGP</small><span id="vPrice"></span></div></div>
+        <div><div class="row">Down payment <b id="vDown"></b></div><div class="rng" id="rDown" role="slider" aria-label="Down payment" tabindex="0"><span class="trk"></span><span class="fil"></span><span class="th"></span></div><div class="rng-l"><span>5%</span><span>50%</span></div></div>
+        <div><div class="row">Installment period <b id="vYears"></b></div><div class="rng" id="rYears" role="slider" aria-label="Installment period" tabindex="0"><span class="trk"></span><span class="fil"></span><span class="th"></span></div><div class="rng-l"><span>1 year</span><span>8 years</span></div></div>
+      </div>
+      <div class="co">
+        <span class="lbl">Estimated monthly installment</span>
+        <div class="big" id="oMonth"></div>
+        <div class="rows"><div><span>Down payment</span><b id="oDown"></b></div><div><span>Quarterly installment</span><b id="oQ"></b></div><div><span>Unit price</span><b id="oTot"></b></div></div>
+        <a class="afb w" href="#interest">Request Interest</a>
+        <p class="fine">Indicative figures. The sales team confirms your final payment plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tz " id="location" aria-label="Location, coming soon">
+  <div class="wrap"><div class="tz-box">
+    <div class="skl" aria-hidden="true"><div class="hdr"><i class="sb pill"></i><i class="sb h s"></i></div><div style="display:flex;gap:12px;margin-bottom:22px"><i class="sb btn"></i><i class="sb btn"></i><i class="sb btn"></i><i class="sb btn"></i></div><i class="sb img"></i></div>
+    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Location</span><h3>Your address deserves to be seen.</h3><p>Give us the landmarks that matter, and we&rsquo;ll map every route to your door.</p></div>
+  </div></div>
+  <div hidden>
+  <div class="wrap">
+    <div class="sec-h"><div><span class="lbl" data-up>Location</span><h2 data-rise>Minutes from the Government District</h2></div>
+      <p class="lead" data-up>Pick a landmark to see the route from The Boulevard.</p></div>
+    <div class="loct" role="tablist" id="loct"></div>
+    <div class="lmap" data-reveal id="lmap"><a class="afb w s" href="https://maps.google.com/?q=New+Administrative+Capital+Downtown" target="_blank" rel="noopener">Open in Google Maps</a></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="interest">
+  <div class="wrap lf2">
+    <form id="leadForm" class="lf" novalidate>
+      <div class="lf-h"><span class="lbl">Request interest</span><h2>Ask for prices and floor plans</h2><p>Tell us the space you need. A sales consultant replies within one working day.</p></div>
+      <div class="fld"><span class="fl">I&rsquo;m interested in</span><div class="lf-c" id="fType" role="group" aria-label="Unit type"></div></div>
+      <div class="lf-r">
+        <div class="fld"><label for="fn">Full name</label><input class="inp" id="fn" required autocomplete="name" placeholder="Your name"><span class="err">Please enter your name.</span></div>
+        <div class="fld"><label for="fm">Mobile</label><input class="inp" id="fm" required inputmode="tel" autocomplete="tel" placeholder="+20 10 1234 5678"><span class="err">Please enter a mobile number.</span></div>
+      </div>
+      <div class="fld"><label for="fx">Message <span class="muted">(optional)</span></label><textarea class="inp" id="fx" placeholder="Preferred size, budget or floor"></textarea></div>
+      <div class="lf-s"><button class="afb" type="submit">Request Interest</button><span class="note">Or call <a href="tel:16718">16718</a></span></div>
+      <div class="okmsg" role="status"><span class="lf-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>Thank you. We&rsquo;ll be in touch.</h3><p class="note">A sales consultant will call you within one working day.</p></div>
+    </form>
+    <figure class="lf-img"><img src="assets/img/life-lounge.webp" alt="Lounge inside The Boulevard" loading="lazy">
+      <figcaption><small>The Boulevard · Downtown</small><b>Retail, clinics and offices from EGP 6.5M</b></figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="ft"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/project.js"></script>
+<script src="js/sky.js"></script>
+<script>
+// payment section: the background photo moves at a fraction of the scroll speed
+(() => { const sec = document.getElementById('payment'), bg = sec && sec.querySelector('.pay-bg'); if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let q = false; const run = () => { q = false; const r = sec.getBoundingClientRect(), vh = innerHeight; if (r.bottom < 0 || r.top > vh) return;
+    const k = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); bg.style.setProperty('--py', (k * -50).toFixed(1) + 'px'); };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true }); run(); })();
+</script>
+</body>
+</html>

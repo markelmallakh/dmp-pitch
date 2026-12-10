@@ -1,0 +1,87 @@
+// Single project page: bottom project bar, unit types (stack + compare), payment calculator, location tabs, interest form.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ic = window.DMPicon, egp = v => 'EGP ' + Math.round(v).toLocaleString('en-US');
+
+  // ---------- bottom project bar: shows after the film starts, tracks the section in view ----------
+  const pbar = $('#pbar'), links = $$('#pbar nav a'), ind = $('#ind'), cam = $('#top');
+  const secs = links.map(a => $(a.getAttribute('href')));
+  const moveInd = a => { if (!a) { ind.style.width = 0; return; } ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; };
+  const onScroll = () => {
+    const y = scrollY, h = innerHeight, camEnd = cam.offsetTop + cam.offsetHeight - h, foot = ($('#interest') || $('footer')).offsetTop;
+    pbar.classList.toggle('show', y > h * .6 && y + h < foot + 80 && !tray.classList.contains('show'));
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < h * .45) cur = i; });
+    if (y < camEnd) cur = -1;
+    links.forEach((a, i) => a.classList.toggle('on', i === cur)); moveInd(links[cur]);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // ---------- unit types: stacked cards ----------
+  const U = [
+    { n: 'Retail shop', ut: 'retail', tag: 'Retail', loc: 'Ground and first floor', img: ['r1', 'r3', 'r4'], d: 'Double-height shopfronts facing the plaza, with mezzanine options.', f: [['45–120 m²', 'Area'], ['5.2 m', 'Ceiling'], ['6–14 m', 'Frontage']], pr: 9.8e6 },
+    { n: 'Medical clinic', ut: 'clinics', tag: 'Clinics', loc: 'Floors 2 to 4', img: ['c3', 'c1', 'c4'], d: 'Fitted for medical use, with water points, drainage and a separate patient lift.', f: [['38–90 m²', 'Area'], ['3.4 m', 'Ceiling'], ['Patient lift', 'Access']], pr: 6.5e6 },
+    { n: 'Administrative office', ut: 'offices', tag: 'Offices', loc: 'Floors 5 to 12', img: ['o1', 'o2', 'o4'], d: 'Open-plan floors with full-height glazing and raised floors.', f: [['60–180 m²', 'Area'], ['3.2 m', 'Ceiling'], ['Open plan', 'Layout']], pr: 7.2e6 },
+    { n: 'F&B unit', ut: 'retail', tag: 'F&B', loc: 'Ground floor, with terrace', img: ['f1', 'f4', 'f3'], d: 'Corner restaurants and cafés with outdoor terraces and kitchen extraction.', f: [['80–220 m²', 'Area'], ['30–60 m²', 'Terrace'], ['Provided', 'Extraction']], pr: 14e6 }
+  ];
+  const TOP = 96, STEP = 16, H = 440, stack = $('#ustack');
+  stack.innerHTML = U.map((u, i) => `<article class="uc" style="top:${TOP + i * STEP}px;z-index:${i + 1}"><div class="ub">
+    <div class="gal"><div class="strip">${u.img.map(f => `<img src="assets/units/${f}.jpg" alt="${u.n} interior" loading="lazy">`).join('')}</div>
+      <span class="ctr">1 / ${u.img.length}</span><div class="nv"><button type="button" class="pv" aria-label="Previous photo">${ic('arrow', 'style="transform:rotate(180deg)"')}</button><button type="button" class="nx" aria-label="Next photo">${ic('arrow')}</button></div></div>
+    <div class="uinf"><span class="loc"><span class="ut ut-${u.ut} ${u.ut}">${u.tag}</span>${u.loc}</span><h3>${u.n}</h3><p>${u.d}</p>
+      <div class="ufx">${u.f.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+      <div class="uact"><div class="pr"><span>Starting from</span><b>${egp(u.pr)}</b></div>
+        <div class="r"><button type="button" class="cmpb" data-i="${i}"><span class="ico"><svg class="p" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-opacity=".3"/><path d="M12 3a9 9 0 019 9"/></svg><svg class="c" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">Compare</span></button>
+        <a class="afb s" href="#interest" data-unit="${i}">Explore</a></div></div></div>
+  </div><div class="dim"></div></article>`).join('');
+  DMPbuttons(stack);
+  const cards = $$('.uc', stack);
+  cards.forEach((c, ci) => { let k = 0; const n = U[ci].img.length, strip = $('.strip', c), ctr = $('.ctr', c);
+    const go = d => { k = (k + d + n) % n; strip.style.transform = `translateX(${-k * 100}%)`; ctr.textContent = `${k + 1} / ${n}`; };
+    $('.nx', c).onclick = () => go(1); $('.pv', c).onclick = () => go(-1); });
+  const stackUpdate = () => cards.forEach((c, i) => { const nx = cards[i + 1]; let k = 0;
+    if (nx) { const a = c.getBoundingClientRect().top, b = nx.getBoundingClientRect().top; k = Math.max(0, Math.min(1, (a + H - b) / (H - STEP))); }
+    $('.ub', c).style.transform = $('.dim', c).style.transform = `scale(${1 - .045 * k})`; $('.dim', c).style.opacity = .16 * k; });
+  addEventListener('scroll', stackUpdate, { passive: true });
+
+  // compare: plus → loading → check, tray at the bottom
+  document.body.insertAdjacentHTML('beforeend', `<div class="tray" id="tray"><div class="tt">Compare<small id="trS"></small></div><div class="its" id="trI"></div><a class="afb w s" id="trC" href="#interest">Compare</a></div>`);
+  const tray = $('#tray'); DMPbuttons(tray); const sel = [];
+  const renderTray = () => { $('#trI').innerHTML = sel.map(i => `<span class="it"><img src="assets/units/${U[i].img[0]}.jpg" alt="">${U[i].n}</span>`).join('') + (sel.length < 2 ? '<span class="slot">Add one more</span>' : '');
+    $('#trS').textContent = sel.length < 2 ? 'Pick a second unit type' : sel.length + ' unit types'; DMPlabel($('#trC'), sel.length < 2 ? 'Compare' : `Compare ${sel.length}`);
+    tray.classList.toggle('show', sel.length > 0); onScroll(); };
+  $$('.cmpb', stack).forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i, k = sel.indexOf(i);
+    if (k >= 0) { sel.splice(k, 1); b.classList.remove('added'); $('.t', b).textContent = 'Compare'; renderTray(); return; }
+    if (sel.length >= 3) return; b.classList.add('loading');
+    setTimeout(() => { b.classList.remove('loading'); b.classList.add('added'); $('.t', b).textContent = 'Added to compare'; sel.push(i); renderTray(); }, 650); }));
+
+  // ---------- payment calculator ----------
+  const S = { t: 0, down: 10, years: 6 };
+  $('#cType').innerHTML = U.map((u, i) => `<button type="button" class="chip ut-${u.ut}" aria-pressed="${i === 0}" data-i="${i}"><span class="dot"></span>${u.n.replace('Administrative ', '')}</button>`).join('');
+  const sl = (id, k, a, b) => { const r = $(id); const set = x => { const bx = r.getBoundingClientRect(); S[k] = Math.round(a + Math.min(1, Math.max(0, (x - bx.left) / bx.width)) * (b - a)); calc(); };
+    r.addEventListener('pointerdown', e => { set(e.clientX); const mv = ev => set(ev.clientX); addEventListener('pointermove', mv); addEventListener('pointerup', () => removeEventListener('pointermove', mv), { once: true }); });
+    r.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { S[k] = Math.min(b, Math.max(a, S[k] + (e.key === 'ArrowRight' ? 1 : -1))); calc(); e.preventDefault(); } });
+    return () => { const p = (S[k] - a) / (b - a) * 100; $('.fil', r).style.width = p + '%'; $('.th', r).style.left = p + '%'; r.setAttribute('aria-valuenow', S[k]); }; };
+  const drawD = sl('#rDown', 'down', 5, 50), drawY = sl('#rYears', 'years', 1, 8);
+  const calc = () => { const price = U[S.t].pr, down = price * S.down / 100, rest = price - down;
+    $('#vPrice').textContent = Math.round(price).toLocaleString('en-US'); $('#vDown').textContent = `${S.down}% · ${egp(down)}`; $('#vYears').textContent = S.years + (S.years > 1 ? ' years' : ' year');
+    $('#oMonth').innerHTML = `${egp(rest / (S.years * 12))} <small>/ month</small>`; $('#oDown').textContent = egp(down); $('#oQ').textContent = egp(rest / (S.years * 4)); $('#oTot').textContent = egp(price);
+    $$('#cType .chip').forEach((c, i) => c.setAttribute('aria-pressed', i === S.t)); drawD(); drawY(); };
+  $$('#cType .chip').forEach(c => c.onclick = () => { S.t = +c.dataset.i; calc(); });
+  calc();
+
+  // ---------- location tabs ----------
+  const L = [['default', 'Sokhna Road', '1.2 km · 2 min'], ['gov', 'Government District', '2.5 km · 5 min'], ['park', 'Family Park', '3 km · 6 min'], ['arts', 'City of Arts and Culture', '4 km · 8 min']];
+  $('#loct').innerHTML = L.map(([k, n, d], i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-k="${i}"><b>${n}</b><span>${d}</span></button>`).join('');
+  $('#lmap').insertAdjacentHTML('afterbegin', L.map(([k, n], i) => `<img src="assets/img/loc-${k}.jpg" alt="Route from The Boulevard to ${n}" class="${i === 0 ? 'show' : ''}" loading="lazy">`).join(''));
+  $$('#loct button').forEach(b => b.onclick = () => { const k = +b.dataset.k; $$('#loct button').forEach(x => x.setAttribute('aria-selected', x === b)); $$('#lmap img').forEach((im, i) => im.classList.toggle('show', i === k)); });
+
+  // ---------- interest form ----------
+  $('#fType').innerHTML = U.map((u, i) => `<button type="button" class="lf-chip" aria-pressed="${i === 0}" style="--c:${{ retail: '#775E37', clinics: '#E3CFBF', offices: '#151F6D' }[u.ut]}"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${u.tag}</button>`).join('');
+  $$('#fType .lf-chip').forEach(c => c.onclick = () => $$('#fType .lf-chip').forEach(x => x.setAttribute('aria-pressed', x === c)));
+  $$('[data-seg]').forEach(g => $$('button', g).forEach(b => b.onclick = () => $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b))));
+  $$('[data-unit]').forEach(a => a.addEventListener('click', () => $$('#fType .lf-chip').forEach((x, i) => x.setAttribute('aria-pressed', i === +a.dataset.unit))));
+  $('#leadForm').addEventListener('submit', e => { e.preventDefault(); const f = e.target; let ok = true;
+    ['#fn', '#fm'].forEach(id => { const el = $(id), bad = !el.value.trim(); el.closest('.fld').classList.toggle('bad', bad); if (bad) ok = false; });
+    if (ok) f.classList.add('sent'); });
+  onScroll(); stackUpdate();
+})();

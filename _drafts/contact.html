@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact and book a meeting | Deyar Misr Properties</title>
+<meta name="description" content="Contact Deyar Misr Properties for sales, leasing, partnerships or customer service, or book a meeting with a sales consultant.">
+<meta name="theme-color" content="#151F6D">
+<link rel="icon" href="assets/brand/logo-blue.png">
+<link rel="stylesheet" href="css/dmp.css">
+<style>
+body{background:var(--soft)}
+.ctop{padding:calc(var(--hd) + 48px) 0 64px;min-height:100vh}
+.ctop .cut{left:2%;bottom:-6%;width:44%;height:58%;transform:translate3d(calc(var(--mx,0)*12px),0,0)}
+.ctop .cg{position:relative;z-index:1}
+.ctop h1{font-size:clamp(40px,2.8vw + 10px,68px);letter-spacing:-.04em;line-height:1.02}
+.ctop .dnw{margin-top:22px}
+.cg{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:start}
+.cg h1{margin-top:14px}
+.ways{display:grid;gap:10px;margin-top:30px;max-width:420px}
+.ways a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.6);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.5);color:var(--ink);transition:transform .15s var(--ease),border-color .15s}
+.ways a:hover{transform:translateY(-2px);border-color:var(--navy)}
+.ways .ic{width:40px;height:40px;border-radius:11px;background:var(--cream);display:grid;place-items:center;flex:none;transition:background .15s}
+.ways a:hover .ic{background:var(--beige)}
+.ways svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ways b{display:block;font-size:14.5px;font-weight:600}.ways small{font-size:12.5px;color:var(--muted)}
+.cf{background:rgba(255,255,255,.82);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);box-shadow:0 30px 70px -34px rgba(14,20,80,.45);color:var(--ink);border:1px solid rgba(255,255,255,.6);border-radius:var(--r-l);padding:30px;display:grid;gap:18px}
+.cf h2{font-size:24px}
+.dyn{display:grid;gap:18px;transition:opacity .25s var(--ease),transform .3s var(--ease)}
+.dyn.swap{opacity:0;transform:translateY(8px)}
+.okmsg{display:none;text-align:center;padding:48px 10px}.okmsg h3{margin:10px 0 6px}
+form.sent>*:not(.okmsg){display:none}form.sent .okmsg{display:block}
+.err{font-size:12px;color:#B42318;display:none}.fld.bad .inp{border-color:#B42318}.fld.bad .err{display:block}
+/* scheduling */
+.meet{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);display:grid;grid-template-columns:300px 1fr 260px;overflow:hidden}
+.meet>div{padding:28px}
+.mm{border-right:1px solid var(--line)}
+.mm img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.mm .who{font-size:14px;color:var(--muted);margin-top:14px}
+.mm h3{font-family:var(--f-display);font-weight:700;font-size:21px;letter-spacing:-.03em;margin-top:4px}
+.mm p{font-size:14px;color:var(--muted);margin:12px 0 16px}
+.mm .r{display:flex;align-items:center;gap:10px;font-size:14px;padding:5px 0}.mm .r svg{width:17px;height:17px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mtype{display:flex;gap:6px;margin-top:18px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mh b{font-size:17px;font-weight:600}
+.mh button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.mh button:hover{border-color:var(--navy)}.mh svg{width:15px;height:15px;fill:none;stroke:var(--navy);stroke-width:1.8}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.dow span{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--muted);padding-bottom:8px}
+.days button{height:46px;border-radius:10px;border:0;background:none;font-size:14.5px;color:#B3B3B8;cursor:default}
+.days button.av{background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.days button.av:hover{background:#E6E8F2;color:var(--navy)}
+.days button.sel{background:var(--navy);color:#fff}
+.slots{border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.slots .sh{font-size:15px;font-weight:600;margin-bottom:6px}
+.slot{height:46px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:border-color .15s,background .15s,color .15s}
+.slot i{width:6px;height:6px;border-radius:50%;background:var(--forest)}
+.slot:hover{border-color:var(--navy)}.slot.sel{background:var(--navy);border-color:var(--navy);color:#fff}.slot.sel i{background:#fff}
+.confirm{margin-top:auto;padding-top:10px}
+.booked{grid-column:1/-1;display:none;align-items:center;justify-content:space-between;gap:20px;padding:18px 28px;border-top:1px solid var(--line);background:#F6F7FB}
+.booked.show{display:flex}
+/* FAQs */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:17px;font-weight:500;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);position:relative;flex:none;transition:transform .3s var(--ease),background .2s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:1.5px;background:var(--navy)}
+.faq summary i::after{transform:rotate(90deg);transition:transform .3s var(--ease)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq summary:hover i{background:var(--soft)}
+.faq p{font-size:15px;color:var(--muted);padding:0 0 22px;max-width:70ch}
+@media (max-width:1000px){.cg,.meet{grid-template-columns:1fr}.mm,.slots{border:0}}
+</style>
+</head>
+<body data-page="contact">
+<header class="hd lite"></header>
+<main id="main">
+<section class="ctop skyx skp" id="ctop" data-header>
+  <div class="cut" aria-hidden="true"><img src="assets/hero/grandkanyon-day.webp" alt=""><img class="n" src="assets/hero/grandkanyon-night.webp" alt="" loading="lazy"></div>
+  <div class="wrap cg">
+    <div>
+      <span class="lbl" data-up>Contact us</span>
+      <h1 class="ttl" data-rise>Tell us what you need, we'll <span class="ser">call you back</span></h1>
+      <p class="lead" data-up style="margin-top:16px">Pick what your message is about and the form asks only what the right team needs. We reply within one working day.</p>
+      <div class="dnw" data-up><div data-dn></div></div>
+      <div class="ways" data-up style="--d:150">
+        <a href="tel:16718"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span><span><b>16718</b><small>Call centre, Saturday to Thursday</small></span></a>
+        <a href="#meet"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Book a meeting</b><small>Office visit or video call</small></span></a>
+        <a href="#faq"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.8 7L4 20l1.1-4.6A8 8 0 1121 12z"/></svg></span><span><b>Questions buyers ask</b><small>Payment plans, handover, visits</small></span></a>
+      </div>
+    </div>
+    <form class="cf" id="cf" novalidate data-up>
+      <h2>Send an inquiry</h2>
+      <div class="fld"><span class="fl">I'm interested in</span><div class="chips" id="purp"></div></div>
+      <div class="g2"><div class="fld"><label for="n">Full name</label><input class="inp" id="n" required autocomplete="name"><span class="err">Please enter your name.</span></div>
+        <div class="fld"><label for="m">Mobile</label><input class="inp" id="m" required inputmode="tel" autocomplete="tel"><span class="err">Please enter a mobile number.</span></div></div>
+      <div class="dyn" id="dyn"></div>
+      <div class="fld"><label for="msg">Message <span class="muted">(optional)</span></label><textarea class="inp" id="msg"></textarea></div>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><button class="afb" type="submit">Send Inquiry</button><span class="note">By sending, you agree to our terms.</span></div>
+      <div class="okmsg" role="status"><span class="lbl">Inquiry sent</span><h3>Thank you. The right team will call you.</h3><p class="note">Expect a call within one working day.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="meet" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="lbl" data-up>Book a meeting</span><h2 data-rise>Pick a time with a <span class="ser">sales consultant</span></h2></div>
+      <p class="lead" data-up>Thirty minutes about your space, budget and payment plan, at our office or on a video call.</p></div>
+    <div class="meet" data-up>
+      <div class="mm"><img src="assets/units/o4.jpg" alt="DMP sales office" style="width:60px;height:60px">
+        <div class="who">DMP sales team</div><h3>Property consultation</h3>
+        <p>A first conversation about the unit type, size and payment plan that fit your business.</p>
+        <div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutes</div>
+        <div class="r"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Cairo time</div>
+        <div class="mtype" role="group" aria-label="Meeting type"><button type="button" class="chip" aria-pressed="true">Office visit</button><button type="button" class="chip" aria-pressed="false">Video call</button></div>
+      </div>
+      <div><div class="mh"><button type="button" id="mPrev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mLabel"></b><button type="button" id="mNext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="dow"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
+        <div class="days" id="days"></div></div>
+      <div class="slots" id="slots"><div class="sh" id="sDay"></div></div>
+      <div class="booked" id="booked"><span id="bTxt"></span><a class="afb s" href="#" id="bGo">Confirm Meeting</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="lbl" data-up>FAQs</span><h2 data-rise>Questions buyers ask us</h2></div></div>
+    <div class="faq" data-up>
+      <details open><summary>How do payment plans work?<i></i></summary><p>You pay a down payment, then quarterly installments over the years you choose. Use the payment calculator on a project page to see an estimate; the sales team confirms the final plan.</p></details>
+      <details><summary>Can I visit a project before buying?<i></i></summary><p>Yes. Book a meeting above and choose an office visit; a consultant takes you to the project and its show units where they are available.</p></details>
+      <details><summary>When is The Boulevard delivered?<i></i></summary><p>Delivery is planned for 2027. Construction updates are posted on each project page.</p></details>
+      <details><summary>I'm already a DMP customer. Who do I contact?<i></i></summary><p>Choose Customer service in the inquiry form, or call 16718, and the after-sales team will follow up on your unit.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/sky.js"></script>
+<script>DMPsky(document.getElementById('ctop'));</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], P = DMP.projects;
+  // purpose-based fields
+  const sel = (id, label, opts) => `<div class="fld"><label for="${id}">${label}</label><select class="inp" id="${id}">${opts.map(o => `<option>${o}</option>`).join('')}</select></div>`;
+  const inp = (id, label, ph = '') => `<div class="fld"><label for="${id}">${label}</label><input class="inp" id="${id}" placeholder="${ph}"></div>`;
+  const PURP = {
+    Sales: `<div class="g2">${sel('pj', 'Project', P.map(p => p.n))}${sel('ut', 'Unit type', ['Retail shop', 'Medical clinic', 'Administrative office', 'F&B unit'])}</div>`,
+    Leasing: `<div class="g2">${inp('br', 'Brand name')}${sel('ind', 'Industry', ['Food & beverage', 'Fashion', 'Healthcare', 'Banking', 'Other'])}</div>`,
+    Partnership: `<div class="g2">${inp('co', 'Company name')}${inp('ro', 'Your role')}</div>`,
+    'Customer service': `<div class="fld"><span class="fl">Are you a current DMP customer?</span><div class="chips" id="cust"><button type="button" class="chip" aria-pressed="true">Yes</button><button type="button" class="chip" aria-pressed="false">No</button></div></div>${sel('cpj', 'Your project', P.map(p => p.n))}`
+  };
+  const pk = Object.keys(PURP); let cur = 'Sales';
+  $('#purp').innerHTML = pk.map(k => `<button type="button" class="chip" aria-pressed="${k === cur}">${k}</button>`).join('');
+  const setP = (k, first) => { cur = k; $$('#purp .chip').forEach(c => c.setAttribute('aria-pressed', c.textContent === k)); const d = $('#dyn');
+    const fill = () => { d.innerHTML = PURP[k]; $$('#cust .chip').forEach(c => c.onclick = () => $$('#cust .chip').forEach(x => x.setAttribute('aria-pressed', x === c))); d.classList.remove('swap'); };
+    if (first) return fill(); d.classList.add('swap'); setTimeout(fill, 200); };
+  $$('#purp .chip').forEach(c => c.onclick = () => setP(c.textContent)); setP('Sales', true);
+  $('#cf').addEventListener('submit', e => { e.preventDefault(); let ok = true; ['#n', '#m'].forEach(id => { const el = $(id), bad = !el.value.trim(); el.closest('.fld').classList.toggle('bad', bad); if (bad) ok = false; }); if (ok) e.target.classList.add('sent'); });
+  // scheduling: Sunday to Thursday, from tomorrow, three months ahead
+  const today = new Date(); today.setHours(0, 0, 0, 0); let view = new Date(today.getFullYear(), today.getMonth(), 1), pick = null, slot = null;
+  const SL = ['10:00', '11:00', '12:30', '14:00', '15:30', '17:00'];
+  const fmt = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const draw = () => { $('#mLabel').textContent = view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    const first = view.getDay(), n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(); let h = '';
+    for (let i = 0; i < first; i++) h += '<span></span>';
+    for (let d = 1; d <= n; d++) { const dt = new Date(view.getFullYear(), view.getMonth(), d), wd = dt.getDay(), av = dt > today && wd !== 5 && wd !== 6;
+      if (av && !pick) pick = dt; const s = pick && +dt === +pick;
+      h += `<button type="button" class="${av ? 'av' : ''} ${s ? 'sel' : ''}" ${av ? '' : 'disabled'} data-d="${d}">${d}</button>`; }
+    $('#days').innerHTML = h;
+    $$('#days .av').forEach(b => b.onclick = () => { pick = new Date(view.getFullYear(), view.getMonth(), +b.dataset.d); slot = null; draw(); });
+    $('#slots').innerHTML = `<div class="sh">${pick ? fmt(pick) : ''}</div>` + SL.map(t => `<button type="button" class="slot ${t === slot ? 'sel' : ''}"><i></i>${t}</button>`).join('');
+    $$('.slot').forEach(b => b.onclick = () => { slot = b.textContent; draw(); });
+    $('#booked').classList.toggle('show', !!slot); if (slot) $('#bTxt').innerHTML = `<b>${fmt(pick)}, ${slot}</b> · ${$$('.mtype .chip').find(c => c.getAttribute('aria-pressed') === 'true').textContent}`; };
+  $('#mPrev').onclick = () => { const p = new Date(view.getFullYear(), view.getMonth() - 1, 1); if (p >= new Date(today.getFullYear(), today.getMonth(), 1)) { view = p; draw(); } };
+  $('#mNext').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); draw(); };
+  $$('.mtype .chip').forEach(c => c.onclick = () => { $$('.mtype .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); draw(); });
+  $('#bGo').onclick = e => { e.preventDefault(); $('#bTxt').innerHTML = '<b>Meeting booked.</b> A calendar invite is on its way.'; e.currentTarget.style.display = 'none'; };
+  draw();
+})();
+</script>
+</body>
+</html>

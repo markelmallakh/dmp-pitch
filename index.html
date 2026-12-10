@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deyar Misr Properties | Retail, clinics and offices in the New Capital</title>
+<meta name="description" content="Deyar Misr Properties builds retail, clinic and office buildings in Downtown and the N30 District of the New Administrative Capital.">
+<meta name="theme-color" content="#151F6D">
+<link rel="icon" href="assets/brand/logo-blue.png">
+<link rel="stylesheet" href="css/dmp.css">
+<style>
+/* hero (Figma "hero"): photo sky by day and night, the project's real day / night render in front, white copy on the left */
+.hero{height:100vh;min-height:640px;color:#fff}
+.hero .sky .day{background:#2f6fc4 url(assets/hero/sky-day.webp) center/cover}
+.hero .sky .nit{background:#070b1c url(assets/hero/sky-night.webp) center/cover}
+.hero .sky>div{transform:scale(1.06) translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-8px),0)}
+.hero .sky .cls,.hero .moon,.hero .gnd,.hero .sky .glow{display:none}
+.hero .stars{opacity:.55}
+/* buildings: each placed as in its Figma frame (1512 x 982), bottom runs off the hero */
+.bld{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bld .b{position:absolute;inset:auto;width:auto;left:calc(var(--x) / 1512 * 100%);top:calc(var(--y) / 982 * 100%);height:calc(var(--h) / 982 * 100%);aspect-ratio:var(--ar)}
+.bld img{object-fit:contain;object-position:50% 0}
+/* copy */
+.hero .c{position:absolute;left:var(--gut);top:calc(358 / 982 * 100%);z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:22px;text-align:left}
+.hero .c .lbl{align-self:flex-start;margin-bottom:-4px}
+.hero h1{font-family:var(--f-display);font-weight:700;text-transform:uppercase;color:#fff;font-size:clamp(34px,2.6vw + 15px,72px);line-height:1.16;letter-spacing:-.005em;white-space:nowrap;text-shadow:0 2px 24px rgba(4,10,40,.25)}
+.hero .c .afb{margin-top:8px}
+/* vertical day / night switch on the right edge */
+.hero .dn.v{position:absolute;right:8px;top:calc(446 / 982 * 100%);z-index:3;flex-direction:column;width:52px;padding:4px;background:rgba(21,31,109,.32);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 12px 30px -14px rgba(4,10,40,.5)}
+.hero .dn.v button,.hero .dn.v button:focus,.hero .dn.v button:focus-visible{outline:0;box-shadow:none}
+.hero .dn.v button{flex-direction:column;justify-content:center;align-items:center;gap:4px;height:57px;width:44px;padding:0;line-height:1;font-size:8.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.hero .dn.v svg{width:18px;height:18px}
+.hero .dn.v i{left:4px;right:4px;top:4px;bottom:auto;width:auto!important;background:#fff;transition:transform .5s var(--ease-io)}
+.hero .dn.v button[aria-pressed="true"]{color:var(--navy)}
+.hero.night .dn.v{background:rgba(255,255,255,.12)}.hero.night .dn.v i{background:var(--cream)}.hero.night .dn.v button{color:#fff}.hero.night .dn.v button[aria-pressed="true"]{color:var(--navy)}
+@media (max-width:720px){.hero h1{white-space:normal;font-size:32px}.hero h1 br{display:none}.hero .c{right:var(--gut)}}
+/* entrance */
+.hero .c>*{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .9s var(--ease-in)}
+.hero.in .c>*{opacity:1;transform:none}.hero.in .c>*:nth-child(2){transition-delay:.12s}.hero.in .c>*:nth-child(3){transition-delay:.24s}
+.psw{position:absolute;right:var(--gut);bottom:36px;z-index:3;width:440px;height:116px;display:flex;background:rgba(255,255,255,.5);backdrop-filter:blur(32px) saturate(1.6) brightness(1.08);-webkit-backdrop-filter:blur(32px) saturate(1.6) brightness(1.08);border:0;color:var(--ink);border-radius:10px;overflow:hidden;text-align:left;box-shadow:0 30px 60px -28px rgba(0,0,0,.55);opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease) .5s,transform .9s var(--ease-in) .5s}
+.hero.in .psw{opacity:1;transform:none}
+.psw .th{width:112px;flex:none;position:relative;overflow:hidden}
+.psw .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.psw .bd{flex:1;padding:18px 18px 16px 14px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:6px;min-width:0}.psw .bd .go{margin-top:auto}
+.psw .tx{transition:opacity .25s,transform .35s var(--ease)}.psw .tx.out{opacity:0;transform:translateY(8px)}
+.psw h3{font-family:var(--f-display);font-weight:700;letter-spacing:-.03em;font-size:19px;line-height:1.05;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psw .go{font-size:13px;font-weight:600;color:var(--navy);transition:color .2s}.psw .go:hover{color:var(--gold)}
+/* status + district badge, stacked over the card's top edge */
+.psw .pb{transition:opacity .25s}
+.psw .lbl.pb{height:auto;padding:0;font-size:10px;background:none;color:var(--gold);border-radius:0}
+.psw .pb.out{opacity:0}
+.psw .ar{width:52px;flex:none;display:flex;flex-direction:column;box-shadow:inset 1px 0 0 rgba(255,255,255,.45);overflow:hidden}
+/* arrow buttons: two linear wipes (earthy brown, then deep blue) sweep in from the left and leave to the right */
+.psw .ar button{position:relative;flex:1;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.psw .ar button+button{box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.psw .ar button::before,.psw .ar button::after{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:100% 50%;transition:transform .42s cubic-bezier(.65,0,.35,1)}
+.psw .ar button::before{background:var(--gold)}
+.psw .ar button::after{background:var(--navy);transition-delay:0s}
+.psw .ar button:hover::before,.psw .ar button:focus-visible::before{transform:scaleX(1);transform-origin:0 50%}
+.psw .ar button:hover::after,.psw .ar button:focus-visible::after{transform:scaleX(1);transform-origin:0 50%;transition-delay:.09s}
+.psw .ar button:not(:hover)::before{transition-delay:.09s}
+.psw .ar svg{width:15px;height:15px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s .12s,transform .42s cubic-bezier(.65,0,.35,1)}
+.psw .ar button:hover svg{stroke:#fff}
+.psw .ar #pPv svg{transform:rotate(180deg)}.psw .ar #pNx:hover svg{transform:translateX(3px)}.psw .ar #pPv:hover svg{transform:rotate(180deg) translateX(3px)}
+.psw .ar button:active svg{transform:scale(.88)}
+.psw :focus-visible{outline:2px solid var(--navy);outline-offset:-4px;border-radius:4px}.psw .ar button:focus:not(:focus-visible){outline:0}
+/* the card answers too: title turns deep blue, thumbnail eases in, the explore link underlines */
+.psw h3{transition:color .3s}
+.psw:hover h3{color:var(--navy)}
+.psw .th img{transition:opacity .5s,transform .8s var(--ease)}
+.psw:hover .th img{transform:scale(1.05)}
+
+.psw .pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:none;z-index:5;pointer-events:none}.psw .pg i{display:block;height:100%;width:0;background:var(--navy)}
+/* about: numbers on a hairline grid with photographs */
+/* about: hero stays put and this section slides over it */
+.hero{position:sticky;top:0;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:4;background:#05081f;opacity:var(--cover,0);pointer-events:none}
+main>.sec{position:relative;z-index:1}main>.sec:not(.bg-soft){background:#fff}
+#about{box-shadow:0 -40px 80px -30px rgba(4,8,30,.45)}
+/* one large paragraph on the left */
+.abx-top{margin-bottom:clamp(40px,5vw,80px)}
+.abx-lede{font-family:var(--f-display);font-weight:500;font-size:clamp(30px,2.3vw + 10px,60px);line-height:1.18;letter-spacing:-.025em;color:#9A9AA2;margin-top:20px;max-width:26ch;text-wrap:pretty}
+.abx-lede b{font-weight:700;color:var(--navy)}
+/* words fill in from pale to full colour as the paragraph scrolls through the screen */
+.abx-lede .w{display:inline-block;color:#5E5E66;opacity:var(--o,.16);transform:translateY(calc((1 - var(--k,0)) * .18em));filter:blur(calc((1 - var(--k,0)) * 2px));transition:opacity .25s linear,transform .35s var(--ease),filter .35s}
+.abx-lede b .w{color:var(--navy)}
+@media (max-width:720px){.abx-lede br{display:none}}
+.abx-top .btn-o{margin-top:28px}
+/* insights and photos in a loose 12-column grid; each photo drifts at its own speed */
+.mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:10px;column-gap:24px}
+.mos>*{min-width:0}
+.mos figure{margin:0;position:relative;overflow:hidden;background:#e9e9ec;clip-path:inset(14% 0 0 0);transition:clip-path 1.1s var(--ease-in)}
+.mos figure.in{clip-path:inset(0)}
+.mos figure img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;transform:translate3d(0,var(--iy,0px),0);will-change:transform}
+.mos figcaption{position:absolute;left:14px;bottom:12px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.mos .pi{transform:translate3d(0,var(--y,0px),0);will-change:transform}
+.ins{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding-bottom:4px}
+.ins .lbl{height:auto;padding:0;background:none;border-radius:0;color:var(--gold)}
+.ins .num{font-family:var(--f-ui);font-size:clamp(64px,4.4vw + 14px,112px);font-weight:300;line-height:.85;letter-spacing:-.05em;color:var(--navy);font-variant-numeric:tabular-nums}
+.ins .num sup{font-size:.42em;color:var(--gold);letter-spacing:0;vertical-align:top;position:relative;top:.1em}
+.ins p{font-size:14.5px;color:var(--muted);max-width:26ch;margin:0}
+.ins .lbl{width:100%;border-top:1px solid rgba(21,31,109,.35);padding-top:14px}
+@media (max-width:1000px){.abx-top{grid-template-columns:1fr}.mos{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:20px}.mos>*{grid-column:auto!important;grid-row:auto!important}.mos figure{aspect-ratio:3/4}.mos .pi{transform:none}.ins{min-height:180px}}
+/* featured projects: accordion */
+/* the text block keeps one width and height in every state, so nothing re-wraps or shifts while a card opens; details only fade */
+.acc .bt>span:first-child{flex:none;width:min(420px,calc(100vw - 2 * var(--gut) - 120px))}
+.acc .bt{right:auto;width:calc(100% - 44px);overflow:visible}
+.acc .go{position:absolute;right:0;bottom:0}
+.acc .bt p{min-height:45px}.acc .bt p,.acc .meta{transition:opacity .25s}.acc a:not(.on) .bt p,.acc a:not(.on) .meta{transition-delay:0s}
+.acc{display:flex;gap:14px;height:min(560px,64vh)}
+.acc a{position:relative;flex:1 1 0;min-width:0;border-radius:var(--r-l);overflow:hidden;color:#fff;transition:flex-grow .9s cubic-bezier(.65,0,.25,1)}
+.acc a.on{flex-grow:4.3}
+.acc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.1s cubic-bezier(.65,0,.25,1)}.acc a.on img{transform:scale(1)}
+
+.acc a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(5,8,31,.72))}
+.acc .top{position:absolute;left:18px;top:18px;z-index:2;display:flex;gap:6px;white-space:nowrap}
+.acc .top .uts{flex-wrap:nowrap;transition:opacity .3s}.acc a:not(.on) .top .uts{opacity:0}.acc a.on .top .uts{transition-delay:.35s}
+.acc .top .ut,.acc .top .pill{height:28px}
+.acc .meta{display:block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.9);white-space:nowrap;transition:opacity .3s}.acc a:not(.on) .meta{opacity:0}.acc a.on .meta{transition-delay:.4s}
+.acc .bt{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.acc h3{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.03em;white-space:nowrap}.acc .bt p{font-size:13.5px;color:rgba(255,255,255,.82);max-width:40ch;margin-top:4px;opacity:0;transition:opacity .3s}
+.acc a.on .bt p{opacity:1;transition-delay:.45s}
+
+.acc .go{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.acc .go svg{width:16px;height:16px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* masterplan teaser + meeting band */
+.mpt{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,5vw,72px);align-items:center}
+.mpt .ph{aspect-ratio:16/11;background:#fff;border:1px solid var(--line)}.mpt .ph img{object-fit:contain;padding:18px}
+.band{display:flex;justify-content:space-between;align-items:center;gap:32px}
+.band h2{max-width:20ch}
+@media (max-width:1000px){.acc{flex-direction:column;height:auto}.acc a{flex:0 0 220px}.acc a.on{flex:0 0 360px}.acc a{flex:0 0 220px}.mpt,.band{grid-template-columns:1fr;flex-direction:column;align-items:flex-start}.psw{left:var(--gut);width:auto}}
+</style>
+</head>
+<body data-page="home">
+<header class="hd dark"></header>
+<main id="main">
+<section class="hero skyx" id="hero">
+  <div class="bld" id="bld" aria-hidden="true"></div>
+  <div class="c">
+    <span class="lbl">Deyar Misr Properties · Since 2000</span>
+    <h1>Crafting spaces<br> for business in the<br> New Capital</h1>
+    <a class="afb" id="hGo" href="projects.html">Explore Project</a>
+  </div>
+  <div class="dn v" data-dn></div>
+  <div class="psw" id="psw" aria-label="Featured projects">
+    <div class="th" id="pTh"></div>
+    <div class="bd"><span class="lbl pb" id="pEb"></span><div class="tx" id="pTx"><h3 id="pT"></h3></div><a class="go" id="pLn" href="#">View project</a></div>
+    <div class="ar"><button type="button" id="pNx" aria-label="Next project"></button><button type="button" id="pPv" aria-label="Previous project"></button></div>
+    <div class="pg"><i id="pPg"></i></div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="abx-top">
+      <div><span class="lbl" data-up>About DMP</span>
+        <p class="abx-lede" id="lede">Building across Egypt for<br> <b>twenty-five years.</b> We build where the New Capital works: shops on the street, clinics above them and offices on the upper floors.</p>
+        <a class="btn-o" href="#" data-up>Read our story</a></div>
+    </div>
+    <div class="mos" id="mos">
+      <figure class="pi" data-s="-0.07" style="grid-column:5 / 9;grid-row:1 / span 46"><img src="assets/img/life-cafe.webp" alt="Downtown, after work" loading="lazy"><figcaption>Downtown, after work</figcaption></figure>
+      <figure class="pi" data-s="0.05" style="grid-column:1 / 5;grid-row:30 / span 50"><img src="assets/img/aa.jpg" alt="West Kanyon" loading="lazy"><figcaption>West Kanyon</figcaption></figure>
+      <figure class="pi" data-s="0.09" style="grid-column:9 / 13;grid-row:40 / span 50"><img src="assets/img/life-lounge.webp" alt="Lobby lounge" loading="lazy"><figcaption>Lobby lounge</figcaption></figure>
+      <div class="ins" style="grid-column:5 / 9;grid-row:56 / span 22" data-up><span class="lbl">Experience</span><div class="num" data-to="25">0<sup>+</sup></div><p>Years of building and delivering across Egypt.</p></div>
+      <div class="ins" style="grid-column:1 / 5;grid-row:88 / span 22" data-up><span class="lbl">Projects</span><div class="num" data-to="6">0</div><p>Buildings in Downtown and the N30 District.</p></div>
+      <figure class="pi" data-s="-0.07" style="grid-column:5 / 9;grid-row:86 / span 46"><img src="assets/img/life-notes.webp" alt="Office floors" loading="lazy"><figcaption>Office floors</figcaption></figure>
+      <figure class="pi" data-s="0.09" style="grid-column:9 / 13;grid-row:98 / span 38"><img src="assets/img/linq-c8d.1.jpg" alt="Linq 30, N30 District" loading="lazy"><figcaption>Linq 30, N30 District</figcaption></figure>
+      <figure class="pi" data-s="0.05" style="grid-column:1 / 5;grid-row:118 / span 42"><img src="assets/img/n3-1.jpg" alt="The Boulevard plaza" loading="lazy"><figcaption>The Boulevard plaza</figcaption></figure>
+      <div class="ins" style="grid-column:5 / 9;grid-row:144 / span 22" data-up><span class="lbl">Unit types</span><div class="num" data-to="4">0</div><p>Retail, clinics, offices and residential.</p></div>
+      <div class="ins" style="grid-column:9 / 13;grid-row:144 / span 22" data-up><span class="lbl">Districts</span><div class="num" data-to="2">0</div><p>Downtown and the N30 District of the New Capital.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-soft" id="featured">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="lbl" data-up>Featured projects</span><h2 data-rise>Three buildings selling now</h2></div><a class="afb" href="projects.html" data-up>View All Projects</a></div>
+    <div class="acc" id="acc" data-up></div>
+  </div>
+</section>
+
+<!-- the rest of the page: skeleton placeholders with a note, still to be designed -->
+<section class="sec tz " aria-label="FAQs, coming soon">
+  <div class="wrap"><div class="tz-box">
+    <div class="skl faqs" aria-hidden="true"><div class="col"><i class="sb pill"></i><i class="sb h"></i><i class="sb h s"></i><i class="sb l"></i><i class="sb l s"></i></div><div class="col"><div class="row"><i class="sb l"></i><i class="sb dot"></i></div><div class="row"><i class="sb l s"></i><i class="sb dot"></i></div><div class="row"><i class="sb l"></i><i class="sb dot"></i></div><div class="row"><i class="sb l s"></i><i class="sb dot"></i></div><div class="row"><i class="sb l"></i><i class="sb dot"></i></div></div></div>
+    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · FAQs</span><h3>Great answers start with your questions.</h3><p>Tell us what your buyers ask most, and we&rsquo;ll turn it into answers they trust.</p></div>
+  </div></div>
+</section>
+<section class="sec tz bg-soft" aria-label="Media Center, coming soon">
+  <div class="wrap"><div class="tz-box">
+    <div class="skl center" aria-hidden="true"><div class="hdr"><i class="sb pill"></i><i class="sb h"></i></div><div class="grid3"><div><i class="sb img"></i><i class="sb l s"></i><i class="sb l"></i></div><div><i class="sb img"></i><i class="sb l s"></i><i class="sb l"></i></div><div><i class="sb img"></i><i class="sb l s"></i><i class="sb l"></i></div></div></div>
+    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Media Center</span><h3>Your story deserves a stage.</h3><p>Share your news and milestones with us, and we&rsquo;ll give them the spotlight.</p></div>
+  </div></div>
+</section>
+<section class="sec tz " aria-label="Our Partners, coming soon">
+  <div class="wrap"><div class="tz-box">
+    <div class="skl partners" aria-hidden="true"><div class="hdr"><i class="sb pill"></i><i class="sb h"></i></div><div class="logos"><i class="sb logo"></i><i class="sb logo"></i><i class="sb logo"></i><i class="sb logo"></i><i class="sb logo"></i><i class="sb logo"></i></div></div>
+    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Our Partners</span><h3>Impressive work is never built alone.</h3><p>This space is waiting for the names you build with, and for what we build next, together.</p></div>
+  </div></div>
+</section>
+<section class="sec tz " aria-label="Talk to Sales, coming soon">
+  <div class="wrap"><div class="tz-box">
+    <div class="skl sales" aria-hidden="true"><div class="band"><div class="col"><i class="sb pill"></i><i class="sb h"></i><i class="sb l s"></i></div><i class="sb btn"></i></div></div>
+    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Talk to Sales</span><h3>A great design is waiting for your move.</h3><p>Everything here is a first look. Say the word, and we&rsquo;ll build the rest with you.</p></div>
+  </div></div>
+</section>
+</main>
+<footer class="ft"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/sky.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), P = DMP.projects, ic = DMPicon;
+  // hero entrance once, then the header goes solid after the hero
+  requestAnimationFrame(() => $('#hero').classList.add('in'));
+  window.__heroEnd = innerHeight - 80;
+  // project switcher: arrows, swipe, keys, 6s autoplay that pauses on hover
+  $('#pNx').innerHTML = ic('arrow'); $('#pPv').innerHTML = ic('arrow');
+  // buildings: a day and a night layer per project, swapped in front of the fixed sky
+  const bld = $('#bld'), hero = $('#hero'), hd = document.querySelector('header.hd');
+  // placement from the Figma frames (x, y, height in 1512 x 982 px; ar = image width / height)
+  const BX = { linq30: [387, 127, 978, 1529 / 1028], boulevard: [398, 115, 971, 1672 / 941], eastkanyon: [581, 113, 1034, 1096 / 1436],
+    westkanyon: [450, 113, 1034, 1265 / 1244], grandkanyon: [541, 84, 1054, 1180 / 1333], kbc: [480, 111, 1028, 1197 / 1314] };
+  bld.innerHTML = '<div class="px">' + P.map(p => { const [x, y, h, ar] = BX[p.id] || BX.eastkanyon, f = 'f-';
+    return `<div class="b" style="--x:${x};--y:${y};--h:${h};--ar:${ar}"><img class="d" src="assets/hero/${f}${p.id}-day.webp" alt=""><img class="n" src="assets/hero/${f}${p.id}-night.webp" alt="" loading="lazy"></div>`; }).join('') + '</div>';
+  const B = [...bld.firstChild.children];
+  let cur = 0, t0 = performance.now(), paused = false; const DUR = 6000;
+  const show = (i, first) => { const prev = cur; cur = (i + P.length) % P.length; const p = P[cur];
+    B.forEach((b, k) => { b.classList.toggle('on', k === cur); b.classList.toggle('out', !first && k === prev && k !== cur); });
+    setTimeout(() => B[prev].classList.remove('out'), 700);
+    $('#pTh').innerHTML = `<img src="${p.img}" alt="" style="object-position:${p.crop || 'center'}">`;
+    const tx = $('#pTx'); tx.classList.add('out');
+    const eb = $('#pEb'); eb.classList.add('out');
+    setTimeout(() => { eb.textContent = p.st + ' · ' + p.d; $('#pT').textContent = p.n.replace('Kanyon Business Complex', 'KBC'); tx.classList.remove('out'); eb.classList.remove('out'); }, first ? 0 : 200);
+    $('#pLn').href = p.href; $('#hGo').href = p.href; t0 = performance.now(); };
+  DMPsky(hero);
+  $('#pNx').onclick = () => show(cur + 1); $('#pPv').onclick = () => show(cur - 1);
+  $('#psw').addEventListener('mouseenter', () => paused = true); $('#psw').addEventListener('mouseleave', () => { paused = false; t0 = performance.now(); });
+  let sx = null; $('#psw').addEventListener('pointerdown', e => { if (!e.target.closest('button,a')) sx = e.clientX; });
+  addEventListener('pointerup', e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); });
+  (function tick(now) { if (paused) t0 += 16; const k = Math.min(1, (now - t0) / DUR); $('#pPg').style.width = k * 100 + '%'; if (k >= 1 && !window.__video) show(cur + 1); requestAnimationFrame(tick); })(performance.now());
+  show(1, true);
+  // about: photos drift at their own speed, insights count up once, hero dims as the section slides over it
+  const mos = $('#mos'), PI = [...mos.querySelectorAll('.pi')], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const t = e.target; io.unobserve(t);
+    if (t.tagName === 'FIGURE') return t.classList.add('in');
+    const n = t.querySelector('.num'), to = +n.dataset.to, sup = n.querySelector('sup'), t0 = performance.now();
+    (function step(now) { const k = reduce ? 1 : Math.min(1, (now - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      n.firstChild.nodeValue = v; if (k < 1) requestAnimationFrame(step); })(t0); }), { threshold: .35 });
+  [...PI, ...mos.querySelectorAll('.ins')].forEach(el => io.observe(el));
+  const par = () => { const vh = innerHeight; hero.style.setProperty('--cover', Math.min(.55, Math.max(0, scrollY / vh) * .55).toFixed(3));
+    if (reduce || innerWidth <= 1000) return;
+    PI.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      const d = r.top + r.height / 2 - vh / 2; el.style.setProperty('--y', (d * +el.dataset.s).toFixed(1) + 'px'); el.firstElementChild.style.setProperty('--iy', Math.max(-40, Math.min(40, d * -.05)).toFixed(1) + 'px'); }); };
+  addEventListener('scroll', par, { passive: true }); addEventListener('resize', par); par();
+  // lede: split into words, light each one up in reading order as the paragraph moves up the screen
+  const lede = $('#lede');
+  const wrapW = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const w = document.createElement('span'); w.className = 'w'; w.textContent = t; f.append(w); } });
+      n.replaceWith(f); } else [...n.childNodes].forEach(wrapW); };
+  wrapW(lede); const LW = [...lede.querySelectorAll('.w')];
+  const lit = () => { const r = lede.getBoundingClientRect(), vh = innerHeight, p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .92 - r.top) / (vh * .55)));
+    LW.forEach((w, i) => { const k = Math.min(1, Math.max(0, p * (LW.length + 6) - i) / 6); w.style.setProperty('--k', k.toFixed(3)); w.style.setProperty('--o', (.16 + .84 * k).toFixed(3)); }); };
+  addEventListener('scroll', lit, { passive: true }); addEventListener('resize', lit); lit();
+  // featured accordion: hovering a project opens it
+  const F = [P[1], P[0], P[2]];
+  $('#acc').innerHTML = F.map((p, i) => `<a href="${p.href}" class="${i === 0 ? 'on' : ''}"><img src="${p.img}" alt="${p.n}" style="object-position:${p.crop || 'center'}" loading="lazy">
+    <span class="top"><span class="pill ${p.st === 'New launch' ? 'g' : ''}">${p.st}</span>${DMP.utPills(p.uses)}</span>
+    <span class="bt"><span><h3>${p.n}</h3><span class="meta">${p.d} · New Capital</span><p>${p.t}</p></span><span class="go">${ic('arrow')}</span></span></a>`).join('');
+  const AC = [...document.querySelectorAll('#acc a')], openAcc = a => AC.forEach(x => x.classList.toggle('on', x === a));
+  AC.forEach(a => { a.addEventListener('mouseenter', () => openAcc(a)); a.addEventListener('focus', () => openAcc(a)); });
+  // all three start closed, then the first one expands as the row scrolls into view
+  AC[0].classList.remove('on');
+  const aio = new IntersectionObserver(es => { if (es[0].isIntersecting) { aio.disconnect(); setTimeout(() => { if (!AC.some(x => x.classList.contains('on'))) openAcc(AC[0]); }, 450); } }, { threshold: .45 });
+  aio.observe($('#acc'));
+})();
+</script>
+</body>
+</html>
