@@ -268,7 +268,7 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 /* coming-soon sections: a shimmering skeleton under frosted glass, a navy note on top */
 .tz .tz-box{position:relative;border-radius:22px;overflow:hidden;background:#F6F6F8;padding:52px 56px;min-height:420px;display:flex;flex-direction:column;justify-content:center}
 .bg-soft.tz .tz-box{background:#fff}
-.tz .tz-box::after{content:"";position:absolute;inset:0;z-index:1;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);background:rgba(255,255,255,.28)}
+.tz .tz-box::after{content:"";position:absolute;inset:0;z-index:1;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(255,255,255,.5)}
 .skl .sb{display:block;height:14px;border-radius:8px;margin:0 0 14px;background:linear-gradient(100deg,#E7E7EC 30%,#F7F7FA 50%,#E7E7EC 70%) 0 0/250% 100%;animation:shim 1.8s linear infinite}
 .bg-soft .skl .sb{background-color:#ECECF0}
 @keyframes shim{from{background-position:125% 0}to{background-position:-125% 0}}
@@ -282,23 +282,20 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .skl .logos{display:flex;justify-content:space-between;gap:20px;padding:30px 0;border-top:1px solid #E7E7EC;border-bottom:1px solid #E7E7EC}
 .skl .band,.skl .ftop{display:flex;justify-content:space-between;align-items:center;gap:40px}.skl .ftop{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
 .skl .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-/* the note: MitchDesigns yellow card, black text; the loader runs behind it */
-.tz-ring{position:absolute;left:50%;top:50%;z-index:1;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
-  background:conic-gradient(from 0deg,rgba(255,219,0,0) 0deg,rgba(255,219,0,.55) 300deg,#FFDB00 360deg);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
-  animation:spin 1.4s linear infinite;filter:drop-shadow(0 0 18px rgba(255,219,0,.45))}
-@keyframes spin{to{transform:rotate(1turn)}}
-.tz-m{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:min(480px,calc(100% - 40px));background:#FFDB00;color:#000;border-radius:18px;padding:26px 30px 28px;box-shadow:0 30px 70px -24px rgba(0,0,0,.35);text-align:left}
-.tz-logo{display:block;height:26px;width:auto;margin-bottom:18px}
-.tz-st{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.62)}
-.tz-m h3{font-size:28px;line-height:1.12;font-weight:700;margin:10px 0 8px;color:#000}
-.tz-m p{font-size:15px;line-height:1.55;color:rgba(0,0,0,.78);margin:0}
+/* the note: a centred message on a soft fade of the section colour; the loader shimmers behind it */
+.tz-box,.tz-pin{--tz-bg:#F6F6F8}.bg-soft.tz .tz-box{--tz-bg:#fff}
+.tz-m{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:min(760px,calc(100% - 40px));text-align:center;color:var(--ink);isolation:isolate}
+.tz-m::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:calc(100% + 360px);height:calc(100% + 260px);translate:-50% -50%;pointer-events:none;
+  background:radial-gradient(closest-side,var(--tz-bg) 0%,var(--tz-bg) 46%,color-mix(in srgb,var(--tz-bg) 72%,transparent) 66%,transparent 100%)}
+.tz-st{display:block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(119,94,55,.6)}
+.tz-m h3{font-size:clamp(34px,2.4vw + 14px,60px);line-height:1.06;font-weight:600;letter-spacing:-.035em;margin:18px 0 0;color:rgba(17,17,20,.34)}
 /* footer: dark box, same yellow note */
 .tz-ft{background:var(--navy,#151F6D);padding:72px 0}
-.tz-ft .tz-box{background:rgba(255,255,255,.04);min-height:360px}
+.tz-ft .tz-box{background:rgba(255,255,255,.04);min-height:360px;--tz-bg:#1B2572}
+.tz-ft .tz-m{color:#fff}.tz-ft .tz-m h3{color:rgba(255,255,255,.4)}.tz-ft .tz-st{color:rgba(227,207,191,.6)}
 .tz-ft .tz-box::after{background:rgba(21,31,109,.25)}
 .tz-ft .skl .sb{background:linear-gradient(100deg,rgba(255,255,255,.08) 30%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.08) 70%) 0 0/250% 100%}
-@media (prefers-reduced-motion:reduce){.skl .sb,.tz-ring{animation:none}}
+@media (prefers-reduced-motion:reduce){.skl .sb{animation:none}}
 @media (max-width:1000px){.skl.faqs,.skl .grid3,.skl .cols4{grid-template-columns:1fr}.skl .logos{flex-wrap:wrap}.tz .tz-box{padding:32px 24px;min-height:460px}}
 
 /* open projects menu: header is white, so every nav item and the blue logo must show */

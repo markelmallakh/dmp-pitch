@@ -12,9 +12,9 @@
 /* ===== scroll camera: the fly-through film, scrubbed by native scroll ===== */
 .cam{position:relative;height:calc(var(--stages) * 140vh + 100vh)}
 .cam .vp{position:sticky;top:0;height:100vh;overflow:hidden;background:#05081f;isolation:isolate}
-.cam #fly{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;background:#05081f url(assets/video/boulevard-flythrough-poster.jpg) center/cover}
-.cam .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,31,.5) 0%,rgba(5,8,31,0) 22%,rgba(5,8,31,0) 48%,rgba(5,8,31,.74) 100%)}
-.cap{position:absolute;left:var(--gut);bottom:clamp(96px,12vh,132px);width:min(560px,46vw);color:#fff;pointer-events:none}
+.cam #fly{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;filter:saturate(1.18) contrast(1.06) brightness(1.04);background:#05081f url(assets/video/boulevard-flythrough-poster.jpg) center/cover}
+.cam .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,31,.3) 0%,rgba(5,8,31,0) 14%),radial-gradient(ellipse 62% 50% at 0% 100%,rgba(5,8,31,.62) 0%,rgba(5,8,31,.28) 50%,rgba(5,8,31,0) 100%),linear-gradient(0deg,rgba(5,8,31,.22) 0%,rgba(5,8,31,0) 26%)}
+.cap{position:absolute;left:var(--gut);bottom:clamp(96px,12vh,132px);width:min(560px,46vw);color:#fff;pointer-events:none;text-shadow:0 1px 18px rgba(5,8,31,.4)}
 .cap .lbl{margin-bottom:16px}
 .cap h2{font-size:clamp(30px,1.5vw + 16px,46px);line-height:1.1;letter-spacing:-.035em}
 .cap p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.82);margin-top:14px;max-width:46ch}
@@ -24,17 +24,17 @@
 .rail a{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);padding:6px 0;cursor:pointer;transition:color .2s}
 .rail a i{width:16px;height:1px;background:currentColor;transition:width .35s var(--ease)}
 .rail a:hover,.rail a.on{color:#fff}.rail a.on i{width:34px}
-.side{position:absolute;right:var(--gut);bottom:clamp(96px,12vh,132px);width:300px;padding:18px 20px;border-radius:var(--r-m);background:rgba(10,14,40,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;opacity:0;pointer-events:none}
-.side .lbl{color:var(--beige);display:block;margin-bottom:8px}
+.side{position:absolute;right:var(--gut);bottom:clamp(96px,12vh,132px);width:300px;padding:18px 20px;border-radius:var(--r-m);background:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.1) 55%,rgba(255,255,255,.16) 100%);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 24px 60px -24px rgba(5,8,31,.45);backdrop-filter:blur(22px) saturate(1.7) brightness(.94);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(.94);color:#fff;text-shadow:0 1px 10px rgba(5,8,31,.28);opacity:0;pointer-events:none}
+.side .lbl{color:#fff;opacity:.85;display:block;margin-bottom:8px}
 .fr{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;transition:opacity .3s}
 .fr:first-of-type{border-top:0}.fr b{width:44px;font-size:16px;font-weight:500}.fr span{color:rgba(255,255,255,.85)}
 .fr i{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--beige);opacity:0}.fr.on i{opacity:1}.fr:not(.on){opacity:.45}
 .odi{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px}.odi:first-of-type{border-top:0}
 .odi b{font-size:11px;font-weight:600;color:var(--beige);width:20px}
 .unitc h4{font-size:18px;font-weight:500;margin:2px 0 10px}
-.unitc .fx{display:flex;gap:16px;font-size:12.5px;color:rgba(255,255,255,.75)}.unitc .fx b{display:block;font-size:15px;color:#fff;font-weight:500}
-.unitc .ac{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
-.unitc .ac span{font-size:12px;color:rgba(255,255,255,.7)}.unitc .ac b{display:block;font-size:16px;font-weight:600}
+.unitc .fx{display:flex;gap:16px;font-size:12.5px;color:rgba(255,255,255,.82)}.unitc .fx b{display:block;font-size:15px;color:#fff;font-weight:500}
+.unitc .ac{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.28)}
+.unitc .ac span{font-size:12px;color:rgba(255,255,255,.8)}.unitc .ac b{display:block;font-size:16px;font-weight:600}
 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.14);z-index:6}.prog i{display:block;height:100%;width:0;background:var(--beige)}
 .cue{position:absolute;left:var(--gut);bottom:40px;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .cue i{width:28px;height:1px;background:rgba(255,255,255,.6)}
@@ -290,7 +290,7 @@ form.sent>*:not(.okmsg){display:none}form.sent .okmsg{display:block}
 <section class="sec tz" id="overview" aria-label="Overview, coming soon">
   <div class="wrap"><div class="tz-box">
     <div class="skl" aria-hidden="true"><div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center"><div class="col"><i class="sb pill"></i><i class="sb h"></i><i class="sb h s"></i><i class="sb l"></i><i class="sb l s"></i><div class="row"><i class="sb l xs"></i><i class="sb l xs"></i></div><div class="row"><i class="sb l xs"></i><i class="sb l xs"></i></div><div class="row"><i class="sb l xs"></i><i class="sb l xs"></i></div><div class="row"><i class="sb l xs"></i><i class="sb l xs"></i></div></div><i class="sb img"></i></div></div>
-    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Overview</span><h3>Every great building begins with your vision.</h3><p>Share the story behind this project, and we&rsquo;ll shape it into a page worth visiting.</p></div>
+    <div class="tz-m" role="status"><span class="tz-st">Overview</span><h3>Every great building begins with your vision.</h3></div>
   </div></div>
 </section>
 
@@ -305,7 +305,7 @@ form.sent>*:not(.okmsg){display:none}form.sent .okmsg{display:block}
 <section class="sec tz" id="units" aria-label="Unit types, coming soon">
   <div class="wrap"><div class="tz-box">
     <div class="skl" aria-hidden="true"><div style="display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;margin-bottom:28px"><i class="sb img"></i><div class="col"><i class="sb pill"></i><i class="sb h s"></i><i class="sb l"></i><i class="sb l s"></i><div class="row"><i class="sb l xs"></i><i class="sb btn"></i></div></div></div><div style="display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;margin-bottom:28px"><i class="sb img"></i><div class="col"><i class="sb pill"></i><i class="sb h s"></i><i class="sb l"></i><i class="sb l s"></i><div class="row"><i class="sb l xs"></i><i class="sb btn"></i></div></div></div></div>
-    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Unit types</span><h3>The right space is one conversation away.</h3><p>Bring us your units and floor plans, and we&rsquo;ll make every space easy to choose.</p></div>
+    <div class="tz-m" role="status"><span class="tz-st">Unit types</span><h3>The right space is one conversation away.</h3></div>
   </div><div id="ustack" hidden></div></div>
 </section>
 
@@ -334,7 +334,7 @@ form.sent>*:not(.okmsg){display:none}form.sent .okmsg{display:block}
 <section class="sec tz " id="location" aria-label="Location, coming soon">
   <div class="wrap"><div class="tz-box">
     <div class="skl" aria-hidden="true"><div class="hdr"><i class="sb pill"></i><i class="sb h s"></i></div><div style="display:flex;gap:12px;margin-bottom:22px"><i class="sb btn"></i><i class="sb btn"></i><i class="sb btn"></i><i class="sb btn"></i></div><i class="sb img"></i></div>
-    <span class="tz-ring" aria-hidden="true"></span><div class="tz-m" role="status"><img class="tz-logo" src="assets/brand/mitchdesigns-black.webp" alt="MitchDesigns"><span class="tz-st">In progress · Location</span><h3>Your address deserves to be seen.</h3><p>Give us the landmarks that matter, and we&rsquo;ll map every route to your door.</p></div>
+    <div class="tz-m" role="status"><span class="tz-st">Location</span><h3>Your address deserves to be seen.</h3></div>
   </div></div>
   <div hidden>
   <div class="wrap">

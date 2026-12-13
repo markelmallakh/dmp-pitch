@@ -9,7 +9,7 @@
   const moveInd = a => { if (!a) { ind.style.width = 0; return; } ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; };
   const onScroll = () => {
     const y = scrollY, h = innerHeight, camEnd = cam.offsetTop + cam.offsetHeight - h, foot = ($('#interest') || $('footer')).offsetTop;
-    pbar.classList.toggle('show', y > h * .6 && y + h < foot + 80 && !tray.classList.contains('show'));
+    pbar.classList.toggle('show', secs[0].getBoundingClientRect().top < h * .6 && y + h < foot + 80 && !tray.classList.contains('show'));
     let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < h * .45) cur = i; });
     if (y < camEnd) cur = -1;
     if (lock >= 0) cur = lock;
