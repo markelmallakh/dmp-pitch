@@ -12,9 +12,27 @@
     pbar.classList.toggle('show', y > h * .6 && y + h < foot + 80 && !tray.classList.contains('show'));
     let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < h * .45) cur = i; });
     if (y < camEnd) cur = -1;
+    if (lock >= 0) cur = lock;
     links.forEach((a, i) => a.classList.toggle('on', i === cur)); moveInd(links[cur]);
   };
+  let lock = -1;
   addEventListener('scroll', onScroll, { passive: true });
+
+  // ---------- in-page links glide to their section (ease in-out, length scales with distance; a wheel or touch takes over) ----------
+  let raf = 0;
+  const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; lock = -1; } };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { passive: true }));
+  const glide = y => { stop(); const y0 = scrollY, d = y - y0; if (Math.abs(d) < 2) { lock = -1; return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, y); lock = -1; return; }
+    const dur = Math.min(1500, 650 + Math.abs(d) * .12), t0 = performance.now();
+    const ez = k => k < .5 ? 8 * k ** 4 : 1 - (-2 * k + 2) ** 4 / 2; // ease-in-out quart
+    const step = now => { const k = Math.min(1, (now - t0) / dur); scrollTo(0, y0 + d * ez(k));
+      if (k < 1) raf = requestAnimationFrame(step); else { raf = 0; lock = -1; onScroll(); } };
+    raf = requestAnimationFrame(step); };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+    const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault();
+    const i = secs.indexOf(el); glide(el.getBoundingClientRect().top + scrollY); lock = i; onScroll();
+    history.replaceState(null, '', a.getAttribute('href')); });
 
   // ---------- unit types: stacked cards ----------
   const U = [
@@ -69,7 +87,7 @@
   const drawD = sl('#rDown', 'down', 5, 50, 5, v => v + '%'), drawY = sl('#rYears', 'years', 1, 8, 1, v => v + (v > 1 ? ' years' : ' year'));
   const calc = () => { const price = U[S.t].pr, down = price * S.down / 100, rest = price - down;
     $('#vPrice').textContent = Math.round(price).toLocaleString('en-US'); $('#vDown').textContent = `${S.down}% · ${egp(down)}`; $('#vYears').textContent = S.years + (S.years > 1 ? ' years' : ' year');
-    $('#oMonth').innerHTML = `${egp(rest / (S.years * 12))} <small>/ month</small>`; $('#oDown').textContent = egp(down); $('#oQ').textContent = egp(rest / (S.years * 4)); $('#oTot').textContent = egp(price);
+    $('#oMonth').textContent = egp(rest / (S.years * 12)); $('#oDown').textContent = egp(down); $('#oQ').textContent = egp(rest / (S.years * 4)); $('#oTot').textContent = egp(price);
     $$('#cType .chip').forEach((c, i) => c.setAttribute('aria-pressed', i === S.t)); drawD(); drawY(); };
   $$('#cType .chip').forEach(c => c.onclick = () => { S.t = +c.dataset.i; calc(); });
   calc();

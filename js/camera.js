@@ -34,7 +34,7 @@
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, eo = t => 1 - Math.pow(1 - cl(t), 3);
 
-  $('fl').innerHTML = FLOORS.map(([b, s, c]) => `<div class="fr"><b>${b}</b><span>${s}</span><i style="background:${c};box-shadow:0 0 0 2px rgba(255,255,255,.5)"></i></div>`).join('');
+  $('fl').innerHTML = FLOORS.map(([b, s, c]) => `<div class="fr"><b>${b}</b><span>${s}</span></div>`).join('');
   $('od').innerHTML = OUTDOOR.map((s, i) => `<div class="odi"><b>0${i + 1}</b>${s}</div>`).join('');
   const frs = [...document.querySelectorAll('.fr')], ods = [...document.querySelectorAll('.odi')];
   const words = html => html.replace(/<s>(.*?)<\/s>/g, (_, t) => `<span class="ser">${t}</span>`)
@@ -42,7 +42,7 @@
   const caps = CH.map(c => { const d = document.createElement('div'); d.className = 'cap';
     d.innerHTML = (c.eb ? `<span class="lbl">${c.eb}</span>` : '') + `<h2>${words(c.h)}</h2>` + (c.p ? `<p>${c.p.replace(/ (\S+)$/, '\u00a0$1')}</p>` : '');
     $('caps').appendChild(d); return { el: d, w: [...d.querySelectorAll('.w>i')], x: [...d.querySelectorAll('.lbl,p')] }; });
-  const rail = CH.map((c, i) => { const a = document.createElement('a'); a.innerHTML = `<i></i>${c.rail}`; a.onclick = () => go(i); $('rail').appendChild(a); return a; });
+  const rail = $('rail') ? CH.map((c, i) => { const a = document.createElement('a'); a.innerHTML = `<i></i>${c.rail}`; a.onclick = () => go(i); $('rail').appendChild(a); return a; }) : [];
 
   let top = 0, len = 1;
   const measure = () => { top = cam.getBoundingClientRect().top + scrollY; len = cam.offsetHeight - innerHeight; };
@@ -74,9 +74,9 @@
     frs.forEach((r, k) => r.classList.toggle('on', c === 1 && k === fi));
     ods.forEach((r, k) => { const o = c === 2 ? eo((f - .14 - k * .06) / .14) : 1; r.style.opacity = o; r.style.transform = `translateX(${(1 - o) * 12}px)`; });
     rail.forEach((a, k) => a.classList.toggle('on', k === c));
-    $('rail').style.opacity = cl((P - .3) / .3) * (1 - cl((y - top - len) / 200));
+    if ($('rail')) $('rail').style.opacity = cl((P - .3) / .3) * (1 - cl((y - top - len) / 200));
     $('prog').style.width = (prog * 100) + '%';
-    $('cue').style.opacity = 1 - cl(P / .25);
+    if ($('cue')) $('cue').style.opacity = 1 - cl(P / .25);
     window.__heroEnd = top + len - 80;
   };
 

@@ -235,6 +235,11 @@ form.sent>*:not(.okmsg){display:none}form.sent .okmsg{display:block}
 .lfs.go .lf>*:not(.okmsg){opacity:1;transform:none;filter:none;transition:opacity .5s ease-out,transform .8s cubic-bezier(.16,1,.3,1),filter .5s ease-out;transition-delay:calc(.3s + var(--i,0)*.07s)}
 @media (prefers-reduced-motion:reduce){.lfs.pre .lf-bg img,.lfs.pre .lf2,.lfs.pre .lf-img,.lfs.pre .lf-img figcaption,.lfs.pre .lf>*{opacity:1;transform:none;filter:none}}
 .cam .lbl{color:#E3CFBF;text-shadow:0 1px 12px rgba(5,8,31,.5)}
+.cam .ser{color:inherit}
+#floors .fr{opacity:1}#floors .fr b{color:#fff}#floors .fr span{color:rgba(255,255,255,.85)}
+.pay .calc .co .lbl{margin-top:-4px}
+.pbar .ind{background:rgba(21,31,109,.13);box-shadow:inset 0 0 0 1px rgba(21,31,109,.1)}
+.pbar nav a.on{color:var(--navy);font-weight:600}
 </style>
 </head>
 <body data-page="project">
@@ -247,13 +252,11 @@ form.sent>*:not(.okmsg){display:none}form.sent .okmsg{display:block}
     <canvas id="fly" role="img" aria-label="Fly-through of The Boulevard from the rooftop garden down to the plaza and into the lobby"></canvas>
     <div class="shade"></div>
     <div id="caps"></div>
-    <nav class="rail" id="rail" aria-label="Fly-through chapters"></nav>
     <div class="side" id="floors"><span class="lbl">Floor by floor</span><div id="fl"></div></div>
     <div class="side" id="outdoor"><span class="lbl">The plaza</span><div id="od"></div></div>
     <div class="side unitc" id="unit"><span class="lbl">Floors 5–12</span><h4>Administrative offices</h4>
       <div class="fx"><div><b>60–180 m²</b>Area</div><div><b>3.2 m</b>Ceiling</div><div><b>Open plan</b>Layout</div></div>
       <div class="ac"><div><span>Starting from</span><b>EGP 7.2M</b></div></div></div>
-    <div class="cue" id="cue"><i></i>Scroll to fly in</div>
     <div class="prog"><i id="prog"></i></div>
   </div>
 </section>
@@ -300,8 +303,8 @@ form.sent>*:not(.okmsg){display:none}form.sent .okmsg{display:block}
         <div><div class="row">Installment period <b id="vYears"></b></div><div class="rng" id="rYears" role="slider" aria-label="Installment period" tabindex="0"><span class="th"></span></div></div>
       </div>
       <div class="co">
-        <span class="lbl">Estimated monthly installment</span>
         <div class="big" id="oMonth"></div>
+        <span class="lbl">Estimated monthly installment</span>
         <div class="rows"><div><span>Down payment</span><b id="oDown"></b></div><div><span>Quarterly installment</span><b id="oQ"></b></div><div><span>Unit price</span><b id="oTot"></b></div></div>
         <a class="afb w" href="#interest">Request Interest</a>
         <p class="fine">Indicative figures. The sales team confirms your final payment plan.</p>
