@@ -32,21 +32,35 @@
 .fi[aria-pressed="true"] .lb{color:var(--navy);font-weight:600}.fi[aria-pressed="true"] .ct{background:#E6E8F2;color:var(--navy)}
 .fi:disabled{opacity:.4;cursor:default}
 .grid{position:relative}
-.gc{position:absolute;left:0;top:0;color:#fff;border-radius:0;overflow:hidden;scale:var(--ps,1);transition:--hv .55s var(--ease-io)}
-.gc:hover,.gc:focus-visible{--hv:1}
-.gc>img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;translate:0 var(--iy,0px);transform:scale(calc(1 + .04*var(--hv)))}
-.gc .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(5,8,31,.66));opacity:calc(1 - var(--hv))}
-.gc .ov{position:absolute;inset:0;background:var(--navy-d);opacity:calc(.9*var(--hv))}
-.gc .tg{position:absolute;left:20px;top:20px;display:flex;gap:6px;opacity:calc(1 - var(--hv))}
-.gc .bm{position:absolute;left:24px;right:24px;bottom:22px;opacity:calc(1 - var(--hv));transform:translateY(calc(-12px*var(--hv)))}
-.gc h3{font-family:var(--f-display);font-weight:700;font-size:24px;letter-spacing:-.03em;line-height:1.1}
-.gc .lo{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-top:8px}
-.gc .tp{position:absolute;left:24px;right:24px;top:24px;opacity:var(--hv);transform:translateY(calc(18px*(1 - var(--hv))));display:flex;flex-direction:column;gap:8px}
-.gc .tp p{font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.86);max-width:42ch}
-.gc .tp .afb{margin-top:10px;align-self:flex-start}
-.gc .big{position:absolute;left:22px;bottom:10px;font-family:var(--f-display);font-weight:700;letter-spacing:-.045em;font-size:clamp(48px,4.6vw,80px);line-height:1;color:#fff;opacity:calc(.95*var(--hv));transform:translateY(calc(30px*(1 - var(--hv))));white-space:nowrap}
-.gc .pill{border-radius:0}
-.gc.sm .big{font-size:clamp(40px,3.6vw,60px)}
+/* cards: photo, quiet labels; hover lifts the details from the bottom (transform/opacity only) */
+.gc{position:absolute;left:0;top:0;color:#fff;overflow:hidden;background:#151F6D;isolation:isolate}
+.gc .ph{position:absolute;inset:-8% 0;translate:0 var(--iy,0px)}
+.gc .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--ps,1));transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.gc:hover .ph img,.gc:focus-visible .ph img{transform:scale(calc(var(--ps,1) + .06))}
+.gc .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,31,.32) 0%,rgba(5,8,31,0) 24%,rgba(5,8,31,0) 48%,rgba(5,8,31,.5) 72%,rgba(5,8,31,.86) 100%);transition:opacity .5s}
+.gc .sh{position:absolute;inset:0;background:rgba(10,15,60,.34);opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1)}
+.gc:hover .sh,.gc:focus-visible .sh{opacity:1}
+.gc .tg,.gc .no{position:absolute;top:22px;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.gc .tg{left:24px}.gc .no{right:24px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.gc .bm{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-direction:column}
+.gc h3{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,1vw + 12px,28px);letter-spacing:-.03em;line-height:1.1}
+.gc .mt{display:block;margin-top:6px;font-size:13px;color:rgba(255,255,255,.78)}
+.gc .mo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)}
+.gc .mo>div{overflow:hidden;min-height:0}
+.gc .mo p{margin:14px 0 0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.86);max-width:40ch;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1)}
+.gc .go{position:absolute;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;transform:scale(.6) rotate(-45deg);opacity:0;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s}
+.gc .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gc:hover .mo,.gc:focus-visible .mo{grid-template-rows:1fr}
+.gc:hover .mo p,.gc:focus-visible .mo p{opacity:1;transform:none;transition-delay:.08s}
+.gc:hover .go,.gc:focus-visible .go{transform:none;opacity:1}
+.gc:hover .bm,.gc:focus-visible .bm{right:86px}
+.gc:active{transform-origin:center}
+.gc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* first view: each card wipes in from the bottom, the photo settles */
+.gc.rv{clip-path:inset(100% 0 0 0)}.gc.rv .ph img{transform:scale(1.18)}
+.gc.rv.in{clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1) var(--dl,0s)}
+.gc.rv.in .ph img{transition:transform 1.6s cubic-bezier(.22,1,.36,1) var(--dl,0s)}
+@media (prefers-reduced-motion:reduce){.gc.rv{clip-path:none}.gc .ph img,.gc .mo,.gc .go{transition:none}}
 @media (max-width:900px){.pbody{grid-template-columns:1fr}.fside{position:static}}
 </style>
 </head>
@@ -82,34 +96,38 @@
   const match = (p, f) => (!f.loc || p.d === f.loc) && (!f.ty || p.uses.includes(f.ty)) && (!f.st || p.st === f.st);
   const count = f => P.filter(p => match(p, f)).length;
   const grid = $('#grid');
-  grid.innerHTML = P.map((p, i) => `<a class="gc" href="${p.href}" data-i="${i}"><img src="${p.img}" alt="${p.n}" style="object-position:${p.crop || 'center'}" loading="lazy"><span class="gr"></span><span class="ov"></span>
-    <span class="tg"><span class="pill ${p.st === 'New launch' ? 'g' : ''}">${p.st}</span><span class="pill">${p.d}</span></span>
-    <span class="bm"><h3>${p.n}</h3><span style="display:block;margin-top:12px">${DMP.utPills(p.uses)}</span></span>
-    <span class="tp"><h3>${p.n}</h3><span class="lo">${p.d} · ${p.st}</span>${DMP.utPills(p.uses)}<p>${p.t}</p><span class="afb w s">View Project</span></span>
-    <span class="big">${p.n.replace('Kanyon Business Complex', 'KBC')}</span></a>`).join('');
+  const ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+  grid.innerHTML = P.map((p, i) => `<a class="gc rv" href="${p.href}" data-i="${i}" style="--dl:${i * .09}s"><span class="ph"><img src="${p.img}" alt="${p.n}" style="object-position:${p.crop || 'center'}" loading="lazy"></span><span class="gr"></span><span class="sh"></span>
+    <span class="tg">${p.st}</span><span class="no">${String(i + 1).padStart(2, '0')}</span>
+    <span class="bm"><h3>${p.n}</h3><span class="mt">${p.d} · ${p.uses.join(', ')}</span><span class="mo"><div><p>${p.t}</p></div></span></span>
+    <span class="go">${ARW}</span></a>`).join('');
   DMPbuttons(grid);
   const cards = [...grid.children];
   const CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const render = () => {
-    const row = (k, v) => { const n = count({ ...F, [k]: v }); return `<button type="button" class="fi" data-k="${k}" data-v="${v}" aria-pressed="${F[k] === v}" ${n || F[k] === v ? '' : 'disabled'}><span class="cb">${CK}</span><span class="lb">${v}</span>${k === 'ty' ? `<span class="dot ut-${DMP.UT[v]}"></span>` : ''}<span class="ct">${n}</span></button>`; };
+    const row = (k, v) => { const n = count({ ...F, [k]: v }); return `<button type="button" class="fi" data-k="${k}" data-v="${v}" aria-pressed="${F[k] === v}" ${n || F[k] === v ? '' : 'disabled'}><span class="cb">${CK}</span><span class="lb">${v}</span><span class="ct">${n}</span></button>`; };
     $('#fLoc').innerHTML = LOCS.map(v => row('loc', v)).join(''); $('#fTy').innerHTML = TYPES.map(v => row('ty', v)).join(''); $('#fSt').innerHTML = STS.map(v => row('st', v)).join('');
     $('#cnt').innerHTML = `Showing <b>${count(F)}</b> of ${P.length} projects`; $('#clr').classList.toggle('show', !!(F.loc || F.ty || F.st));
     $$('.fi').forEach(b => b.onclick = () => set(b.dataset.k, b.dataset.v));
   };
   // layout: rows alternate small|large and large|small; filtering glides cards to their new places
-  const layout = f => { const W = grid.clientWidth, G = 20, ws = Math.round((W - G) * .38), wl = W - G - ws, hS = 400, hL = 520, RG = 20;
-    const vis = P.map((p, i) => i).filter(i => match(P[i], f)), pos = {}; let y = 0;
-    for (let r = 0; r * 2 < vis.length; r++) { const pair = vis.slice(r * 2, r * 2 + 2), sf = r % 2 === 0;
-      pair.forEach((id, k) => { const sm = pair.length > 1 && (sf ? k === 0 : k === 1); pos[id] = { x: k === 0 ? 0 : (sf ? ws + G : wl + G), y, w: pair.length === 1 ? wl : (sm ? ws : wl), h: sm ? hS : hL, sm }; });
-      y += hL + RG; }
-    return { pos, h: Math.max(0, y - RG) }; };
+  // layout: two columns of different widths; each card drops into the shorter column with its own height (tall, short, tall...),
+  // then the last card of the shorter column stretches so both columns end level. Filtering glides cards to their new places.
+  const HS = [560, 380, 420, 520, 460, 400];
+  const layout = f => { const W = grid.clientWidth, G = 24, w0 = Math.round((W - G) * .56), w1 = W - G - w0;
+    const vis = P.map((p, i) => i).filter(i => match(P[i], f)), pos = {}, col = [0, 0], last = [null, null];
+    if (vis.length === 1) { pos[vis[0]] = { x: 0, y: 0, w: W, h: 520 }; return { pos, h: 520 }; }
+    vis.forEach((id, k) => { const c = col[0] <= col[1] ? 0 : 1, h = HS[k % HS.length];
+      pos[id] = { x: c ? w0 + G : 0, y: col[c], w: c ? w1 : w0, h }; col[c] += h + G; last[c] = id; });
+    const lo = col[0] < col[1] ? 0 : 1, d = Math.abs(col[0] - col[1]); if (last[lo] != null) pos[last[lo]].h += d;
+    return { pos, h: Math.max(...col) - G }; };
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   let cur = layout(F);
   const apply = (A, B, p) => { const e = ease(Math.max(0, Math.min(1, p)));
     cards.forEach((c, i) => { const a = A.pos[i], b = B.pos[i]; let q, op = 1, sc = 1;
       if (a && b) q = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, w: a.w + (b.w - a.w) * e, h: a.h + (b.h - a.h) * e };
       else if (a) { q = a; op = 1 - Math.min(1, e * 1.6); sc = 1 - .05 * e; } else if (b) { q = b; op = Math.max(0, (e - .35) / .65); sc = .95 + .05 * e; } else { c.style.visibility = 'hidden'; return; }
-      c.style.visibility = op <= .001 ? 'hidden' : 'visible'; c.style.opacity = op; c.style.width = q.w + 'px'; c.style.height = q.h + 'px'; c.style.transform = `translate(${q.x}px,${q.y}px) scale(${sc})`; c.classList.toggle('sm', (b || a).sm); });
+      c.style.visibility = op <= .001 ? 'hidden' : 'visible'; c.style.opacity = op; c.style.width = q.w + 'px'; c.style.height = q.h + 'px'; c.style.transform = `translate(${q.x}px,${q.y}px) scale(${sc})`; });
     grid.style.height = (A.h + (B.h - A.h) * e) + 'px'; };
   const set = (k, v) => { if (k === 'all') { F.loc = F.ty = F.st = null; } else F[k] = F[k] === v ? null : v;
     const A = cur, B = layout(F); cur = B; render(); const t0 = performance.now();
@@ -121,9 +139,13 @@
   const par = () => { pq = false; const vh = innerHeight;
     pcs().forEach(c => { const r = c.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
       const d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-      c.style.setProperty('--ps', (1 - .12 * Math.abs(d) ** 1.3).toFixed(4));
-      c.style.setProperty('--iy', (-d * 46).toFixed(1) + 'px'); }); };
+      c.style.setProperty('--ps', (1.04 + .06 * Math.min(1, Math.abs(d) * 1.4)).toFixed(4));
+      c.style.setProperty('--iy', (-d * 36).toFixed(1) + 'px'); }); };
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', () => { if (!pq) { pq = true; requestAnimationFrame(par); } }, { passive: true }); addEventListener('resize', par); requestAnimationFrame(par); }
+  // reveal by position (a fully clipped card has no visible area, so an IntersectionObserver would never see it)
+  const reveal = () => { const vh = innerHeight; cards.forEach(c => { if (!c.classList.contains('rv') || c.classList.contains('in')) return;
+      const r = c.getBoundingClientRect(); if (r.top < vh * .88 && r.bottom > 0) { c.classList.add('in'); setTimeout(() => c.classList.remove('rv', 'in'), 2000); } }); };
+  addEventListener('scroll', reveal, { passive: true }); requestAnimationFrame(() => requestAnimationFrame(reveal));
   render(); apply(cur, cur, 1);
   addEventListener('resize', () => { cur = layout(F); apply(cur, cur, 1); });
 })();

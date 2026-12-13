@@ -40,7 +40,7 @@
   const words = html => html.replace(/<s>(.*?)<\/s>/g, (_, t) => `<span class="ser">${t}</span>`)
     .replace(/(<[^>]+>)|([^<\s]+)/g, (m, tag, w) => tag ? tag : `<span class="w"><i>${w}</i></span>`);
   const caps = CH.map(c => { const d = document.createElement('div'); d.className = 'cap';
-    d.innerHTML = (c.eb ? `<span class="lbl">${c.eb}</span>` : '') + `<h2>${words(c.h)}</h2>` + (c.p ? `<p>${c.p}</p>` : '');
+    d.innerHTML = (c.eb ? `<span class="lbl">${c.eb}</span>` : '') + `<h2>${words(c.h)}</h2>` + (c.p ? `<p>${c.p.replace(/ (\S+)$/, '\u00a0$1')}</p>` : '');
     $('caps').appendChild(d); return { el: d, w: [...d.querySelectorAll('.w>i')], x: [...d.querySelectorAll('.lbl,p')] }; });
   const rail = CH.map((c, i) => { const a = document.createElement('a'); a.innerHTML = `<i></i>${c.rail}`; a.onclick = () => go(i); $('rail').appendChild(a); return a; });
 

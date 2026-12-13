@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* type */
 .wrap{width:min(100% - var(--gut)*2,var(--max));margin-inline:auto}
-.lbl{font-family:var(--f-ui);font-size:10.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;line-height:1;display:inline-flex;align-items:center;height:26px;padding:0 13px;border-radius:999px;background:var(--gold);color:var(--cream);white-space:nowrap;width:max-content;align-self:flex-start}
+.lbl{font-family:var(--f-ui);font-size:10.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;line-height:1;display:inline-flex;align-items:center;height:auto;padding:0;border-radius:0;background:none;color:var(--gold);white-space:nowrap;width:max-content;align-self:flex-start}
 /* labels inside components stay plain text */
 .lbl.t,.co .lbl,.side .lbl,.psw .lbl,.mprev .lbl,.okmsg .lbl,.mega .lbl{height:auto;padding:0;background:none;border-radius:0;color:var(--gold)}
 .co .lbl,.side .lbl,.mprev .lbl{color:var(--beige)}
@@ -212,7 +212,7 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .ut-offices{--ut:var(--c-offices)}.ut-retail{--ut:var(--c-retail)}.ut-clinics{--ut:var(--c-clinics)}.ut-res{--ut:var(--c-res)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ut,var(--navy));flex:none}
 .band-g{background:var(--grad-dark);color:#fff;border-radius:var(--r-l);padding:clamp(36px,5vw,64px)}
-.band-g .lbl{background:rgba(227,207,191,.16);color:var(--cream)}.band-g h2 .ser{color:var(--beige)}.band-g .lead{color:rgba(255,255,255,.78)}
+.band-g .lbl{background:none;color:var(--beige)}.band-g h2 .ser{color:var(--beige)}.band-g .lead{color:rgba(255,255,255,.78)}
 .bic{width:40px;height:40px;border-radius:11px;background:var(--cream);display:grid;place-items:center;flex:none}
 .bic svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
@@ -300,3 +300,11 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .tz-ft .skl .sb{background:linear-gradient(100deg,rgba(255,255,255,.08) 30%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.08) 70%) 0 0/250% 100%}
 @media (prefers-reduced-motion:reduce){.skl .sb,.tz-ring{animation:none}}
 @media (max-width:1000px){.skl.faqs,.skl .grid3,.skl .cols4{grid-template-columns:1fr}.skl .logos{flex-wrap:wrap}.tz .tz-box{padding:32px 24px;min-height:460px}}
+
+/* open projects menu: header is white, so every nav item and the blue logo must show */
+.hd.menu-open nav>a,.hd.menu-open nav>button,.hd.menu-open .ib{color:var(--ink)}
+.hd.menu-open #navProjects{background:#EEF0F7;color:var(--navy)}
+.hd.menu-open .logo .lw{display:none!important}.hd.menu-open .logo .lb{display:block!important}
+/* no single-word last lines: headings balance their lines, body text avoids orphans */
+h1,h2,h3,h4,h5,h6,.tz-m h3,.big{text-wrap:balance}
+p,li,dd,dt,figcaption,figcaption *,blockquote,label,small,.lead,.note,.mt,.fine,.tz-m p{text-wrap:pretty}

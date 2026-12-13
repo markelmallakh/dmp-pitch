@@ -56,12 +56,17 @@
 
   // ---------- payment calculator ----------
   const S = { t: 0, down: 10, years: 6 };
-  $('#cType').innerHTML = U.map((u, i) => `<button type="button" class="chip ut-${u.ut}" aria-pressed="${i === 0}" data-i="${i}"><span class="dot"></span>${u.n.replace('Administrative ', '')}</button>`).join('');
-  const sl = (id, k, a, b) => { const r = $(id); const set = x => { const bx = r.getBoundingClientRect(); S[k] = Math.round(a + Math.min(1, Math.max(0, (x - bx.left) / bx.width)) * (b - a)); calc(); };
+  $('#cType').innerHTML = U.map((u, i) => `<button type="button" class="chip ut-${u.ut}" aria-pressed="${i === 0}" data-i="${i}">${u.n.replace('Administrative o', 'O')}</button>`).join('');
+  // sliders snap to stops; every stop is a dash with its value under it
+  const sl = (id, k, a, b, st, lab) => { const r = $(id), n = (b - a) / st;
+    r.insertAdjacentHTML('afterbegin', `<span class="trk"></span><span class="fil"></span><span class="st">${Array.from({ length: n + 1 }, (_, i) => `<i style="left:${i / n * 100}%"></i>`).join('')}<em style="left:0">${lab(a)}</em><em>${lab(b)}</em></span>`);
+    r.setAttribute('aria-valuemin', a); r.setAttribute('aria-valuemax', b);
+    const set = x => { const bx = r.getBoundingClientRect(); S[k] = a + Math.round(Math.min(1, Math.max(0, (x - bx.left) / bx.width)) * n) * st; calc(); };
     r.addEventListener('pointerdown', e => { set(e.clientX); const mv = ev => set(ev.clientX); addEventListener('pointermove', mv); addEventListener('pointerup', () => removeEventListener('pointermove', mv), { once: true }); });
-    r.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { S[k] = Math.min(b, Math.max(a, S[k] + (e.key === 'ArrowRight' ? 1 : -1))); calc(); e.preventDefault(); } });
-    return () => { const p = (S[k] - a) / (b - a) * 100; $('.fil', r).style.width = p + '%'; $('.th', r).style.left = p + '%'; r.setAttribute('aria-valuenow', S[k]); }; };
-  const drawD = sl('#rDown', 'down', 5, 50), drawY = sl('#rYears', 'years', 1, 8);
+    r.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { S[k] = Math.min(b, Math.max(a, S[k] + (e.key === 'ArrowRight' ? st : -st))); calc(); e.preventDefault(); } });
+    return () => { const p = (S[k] - a) / (b - a) * 100; $('.th', r).style.left = p + '%'; r.setAttribute('aria-valuenow', S[k]);
+      $$('.st i', r).forEach((d, i) => d.classList.toggle('on', a + i * st <= S[k])); $('.fil', r).style.width = p + '%'; }; };
+  const drawD = sl('#rDown', 'down', 5, 50, 5, v => v + '%'), drawY = sl('#rYears', 'years', 1, 8, 1, v => v + (v > 1 ? ' years' : ' year'));
   const calc = () => { const price = U[S.t].pr, down = price * S.down / 100, rest = price - down;
     $('#vPrice').textContent = Math.round(price).toLocaleString('en-US'); $('#vDown').textContent = `${S.down}% · ${egp(down)}`; $('#vYears').textContent = S.years + (S.years > 1 ? ' years' : ' year');
     $('#oMonth').innerHTML = `${egp(rest / (S.years * 12))} <small>/ month</small>`; $('#oDown').textContent = egp(down); $('#oQ').textContent = egp(rest / (S.years * 4)); $('#oTot').textContent = egp(price);
@@ -76,10 +81,17 @@
   $$('#loct button').forEach(b => b.onclick = () => { const k = +b.dataset.k; $$('#loct button').forEach(x => x.setAttribute('aria-selected', x === b)); $$('#lmap img').forEach((im, i) => im.classList.toggle('show', i === k)); });
 
   // ---------- interest form ----------
-  $('#fType').innerHTML = U.map((u, i) => `<button type="button" class="lf-chip" aria-pressed="${i === 0}" style="--c:${{ retail: '#775E37', clinics: '#E3CFBF', offices: '#151F6D' }[u.ut]}"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${u.tag}</button>`).join('');
-  $$('#fType .lf-chip').forEach(c => c.onclick = () => $$('#fType .lf-chip').forEach(x => x.setAttribute('aria-pressed', x === c)));
+  $('#fType').innerHTML = U.map((u, i) => `<button type="button" class="lf-chip" aria-pressed="${i === 0}" style="--c:${{ retail: '#775E37', clinics: '#E3CFBF', offices: '#151F6D' }[u.ut]}">${u.tag}</button>`).join('');
+  // a navy pill glides to the chosen chip; the tick grows in once it lands
+  const fT = $('#fType'); fT.classList.add('js'); fT.insertAdjacentHTML('afterbegin', '<span class="lf-ind" aria-hidden="true"></span>');
+  const fInd = $('.lf-ind', fT), moveFInd = () => { const c = $('.lf-chip[aria-pressed="true"]', fT); if (!c) return;
+    fInd.style.width = c.offsetWidth + 'px'; fInd.style.height = c.offsetHeight + 'px'; fInd.style.transform = `translate(${c.offsetLeft}px,${c.offsetTop}px)`; };
+  const pickT = c => { $$('#fType .lf-chip').forEach(x => x.setAttribute('aria-pressed', x === c)); requestAnimationFrame(moveFInd); };
+  $$('#fType .lf-chip').forEach(c => c.onclick = () => pickT(c));
+  fInd.style.transition = 'none'; moveFInd(); requestAnimationFrame(() => fInd.style.transition = '');
+  addEventListener('resize', moveFInd); document.fonts && document.fonts.ready.then(moveFInd);
   $$('[data-seg]').forEach(g => $$('button', g).forEach(b => b.onclick = () => $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b))));
-  $$('[data-unit]').forEach(a => a.addEventListener('click', () => $$('#fType .lf-chip').forEach((x, i) => x.setAttribute('aria-pressed', i === +a.dataset.unit))));
+  $$('[data-unit]').forEach(a => a.addEventListener('click', () => pickT($$('#fType .lf-chip')[+a.dataset.unit])));
   $('#leadForm').addEventListener('submit', e => { e.preventDefault(); const f = e.target; let ok = true;
     ['#fn', '#fm'].forEach(id => { const el = $(id), bad = !el.value.trim(); el.closest('.fld').classList.toggle('bad', bad); if (bad) ok = false; });
     if (ok) f.classList.add('sent'); });
