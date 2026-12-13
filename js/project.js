@@ -110,8 +110,33 @@
   addEventListener('resize', moveFInd); document.fonts && document.fonts.ready.then(moveFInd);
   $$('[data-seg]').forEach(g => $$('button', g).forEach(b => b.onclick = () => $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b))));
   $$('[data-unit]').forEach(a => a.addEventListener('click', () => pickT($$('#fType .lf-chip')[+a.dataset.unit])));
+  // country code picker: flag + code, searchable list under the field
+  (() => { const btn = $('#ccBtn'); if (!btn) return; const fld = btn.closest('.mob');
+    const C = [['eg','Egypt','20'],['sa','Saudi Arabia','966'],['ae','United Arab Emirates','971'],['kw','Kuwait','965'],['qa','Qatar','974'],['bh','Bahrain','973'],['om','Oman','968'],['jo','Jordan','962'],['lb','Lebanon','961'],['iq','Iraq','964'],['ly','Libya','218'],['sd','Sudan','249'],['ma','Morocco','212'],['tn','Tunisia','216'],['dz','Algeria','213'],['tr','Türkiye','90'],['gb','United Kingdom','44'],['de','Germany','49'],['fr','France','33'],['it','Italy','39'],['es','Spain','34'],['nl','Netherlands','31'],['ch','Switzerland','41'],['us','United States','1'],['ca','Canada','1'],['au','Australia','61'],['cn','China','86'],['in','India','91']];
+    const pop = document.createElement('div'); pop.className = 'ccp'; pop.innerHTML = '<div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search country or code" aria-label="Search country" autocomplete="off"></div><ul role="listbox" id="ccList" aria-label="Country code"></ul><div class="none">No matches</div>';
+    document.body.appendChild(pop); const q = $('input', pop), ul = $('ul', pop); let sel = 'eg', act = 0, rows = [];
+    btn.setAttribute('aria-controls', 'ccList');
+    const draw = () => { const t = q.value.trim().toLowerCase().replace(/^\+/, '');
+      rows = C.filter(c => !t || c[1].toLowerCase().includes(t) || c[2].startsWith(t));
+      ul.innerHTML = rows.map((c, i) => `<li role="option" id="cc-${c[0]}" aria-selected="${c[0] === sel}" data-i="${i}"><img src="https://flagcdn.com/${c[0]}.svg" alt="" loading="lazy"><span>${c[1]}</span><em>+${c[2]}</em></li>`).join('');
+      pop.classList.toggle('empty', !rows.length); act = Math.max(0, rows.findIndex(c => c[0] === sel)); mark(); };
+    const mark = () => { $$('li', ul).forEach((l, i) => l.classList.toggle('act', i === act)); const l = ul.children[act]; if (l) { if (l.offsetTop < ul.scrollTop) ul.scrollTop = l.offsetTop; else if (l.offsetTop + l.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = l.offsetTop + l.offsetHeight - ul.clientHeight; q.setAttribute('aria-activedescendant', l.id); } };
+    const place = () => { const r = fld.getBoundingClientRect(); pop.style.left = r.left + scrollX + 'px'; pop.style.top = r.bottom + scrollY + 6 + 'px'; pop.style.width = r.width + 'px'; };
+    const open = () => { q.value = ''; draw(); place(); pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); setTimeout(() => q.focus({ preventScroll: true }), 30); };
+    const close = (back) => { pop.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus({ preventScroll: true }); };
+    const pick = c => { sel = c[0]; $('#ccv').textContent = '+' + c[2]; $('#ccFlag').src = `https://flagcdn.com/${c[0]}.svg`; btn.setAttribute('aria-label', `Country code: ${c[1]} +${c[2]}`); close(); $('#fm').focus({ preventScroll: true }); };
+    btn.addEventListener('click', () => pop.classList.contains('open') ? close() : open());
+    q.addEventListener('input', draw);
+    q.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (rows.length) { act = (act + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length; mark(); } }
+      else if (e.key === 'Enter') { e.preventDefault(); rows[act] && pick(rows[act]); } else if (e.key === 'Escape') close(true); else if (e.key === 'Tab') close(); });
+    ul.addEventListener('mousemove', e => { const l = e.target.closest('li'); if (l && +l.dataset.i !== act) { act = +l.dataset.i; $$('li', ul).forEach((x, i) => x.classList.toggle('act', i === act)); } });
+    ul.addEventListener('click', e => { const l = e.target.closest('li'); l && pick(rows[+l.dataset.i]); });
+    document.addEventListener('pointerdown', e => { if (pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) close(); });
+    addEventListener('resize', () => pop.classList.contains('open') && place());
+    addEventListener('scroll', () => pop.classList.contains('open') && place(), { passive: true });
+  })();
   $('#leadForm').addEventListener('submit', e => { e.preventDefault(); const f = e.target; let ok = true;
-    ['#fn', '#fm'].forEach(id => { const el = $(id), bad = !el.value.trim(); el.closest('.fld').classList.toggle('bad', bad); if (bad) ok = false; });
+    ['#fn', '#fe', '#fm'].forEach(id => { const el = $(id), v = el.value.trim(), bad = !v || (id === '#fe' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)); el.closest('.fld').classList.toggle('bad', bad); if (bad) ok = false; });
     if (ok) f.classList.add('sent'); });
   onScroll(); stackUpdate();
 })();
