@@ -129,6 +129,12 @@ main>.sec{position:relative;z-index:1}main>.sec:not(.bg-soft){background:#fff}
 .band{display:flex;justify-content:space-between;align-items:center;gap:32px}
 .band h2{max-width:20ch}
 @media (max-width:1000px){.acc{flex-direction:column;height:auto}.acc a{flex:0 0 220px}.acc a.on{flex:0 0 360px}.acc a{flex:0 0 220px}.mpt,.band{grid-template-columns:1fr;flex-direction:column;align-items:flex-start}.psw{left:var(--gut);width:auto}}
+/* featured: one quiet chip, status first, uses appear on the open card */
+.acc .top .pill{gap:0;padding:0 13px;background:rgba(10,14,40,.5);border-color:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.acc .top .us{display:inline-flex;align-items:center;overflow:hidden;max-width:0;opacity:0;transition:max-width .5s cubic-bezier(.22,1,.36,1),opacity .3s}
+.acc .top .us i{width:1px;height:12px;margin:0 10px;background:rgba(255,255,255,.35)}
+.acc a.on .top .us{max-width:260px;opacity:1;transition-delay:.3s}
+#hero .c>.lbl{color:#fff;font-size:11.5px;letter-spacing:.2em;text-shadow:0 1px 12px rgba(5,8,31,.45)}
 </style>
 </head>
 <body data-page="home">
@@ -268,7 +274,7 @@ main>.sec{position:relative;z-index:1}main>.sec:not(.bg-soft){background:#fff}
   // featured accordion: hovering a project opens it
   const F = [P[1], P[0], P[2]];
   $('#acc').innerHTML = F.map((p, i) => `<a href="${p.href}" class="${i === 0 ? 'on' : ''}"><img src="${p.img}" alt="${p.n}" style="object-position:${p.crop || 'center'}" loading="lazy">
-    <span class="top"><span class="pill ${p.st === 'New launch' ? 'g' : ''}">${p.st}</span>${DMP.utPills(p.uses)}</span>
+    <span class="top"><span class="pill">${p.st}<span class="us"><i></i>${p.uses.join(', ')}</span></span></span>
     <span class="bt"><span><h3>${p.n}</h3><span class="meta">${p.d} · New Capital</span><p>${p.t}</p></span><span class="go">${ic('arrow')}</span></span></a>`).join('');
   const AC = [...document.querySelectorAll('#acc a')], openAcc = a => AC.forEach(x => x.classList.toggle('on', x === a));
   AC.forEach(a => { a.addEventListener('mouseenter', () => openAcc(a)); a.addEventListener('focus', () => openAcc(a)); });
