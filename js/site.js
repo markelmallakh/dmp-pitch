@@ -18,7 +18,7 @@
       + ch(a, 'r', '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0') + ch(b, 'g', '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0') + ch(c, 'b', '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')
       + '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/></filter>';
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'absolute';
-    svg.innerHTML = filt('lgx', map(440, 96, 48, 44), ['.16', '.19', '.22']) + filt('lgr', map(440, 116, 18, 30), ['.06', '.072', '.084']);
+    svg.innerHTML = filt('lgx', map(440, 96, 48, 44), ['.16', '.19', '.22']) + filt('lgr', map(440, 116, 18, 40), ['.1', '.12', '.14']);
     document.body.appendChild(svg); })();
   const I = {
     chev: '<path d="M6 9l6 6 6-6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
