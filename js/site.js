@@ -1,6 +1,25 @@
 // Shared site behaviour: header (projects menu, search), arrow-fill buttons, entrance layer.
 (() => {
   const P = DMP.projects, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // liquid glass: an SVG lens that bends the backdrop near a pill's edges (Chromium applies it; others keep the plain blur)
+  (() => { if (document.getElementById('lgx')) return;
+    // displacement map for a rounded rectangle: pixels near the edge sample inward, like light bending through a lens
+    const map = (W, H, r, band) => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), im = g.createImageData(W, H);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const px = x + .5, py = y + .5, cx = Math.min(Math.max(px, r), W - r), cy = Math.min(Math.max(py, r), H - r);
+        let dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy), inside, nx, ny;
+        if (d > 0) { inside = r - d; nx = dx / d; ny = dy / d; }
+        else { const e = [px - r, W - r - px, py - r, H - r - py], m = Math.min(...e), k = e.indexOf(m); inside = r + m; nx = k === 0 ? -1 : k === 1 ? 1 : 0; ny = k === 2 ? -1 : k === 3 ? 1 : 0; }
+        const t = Math.max(0, 1 - inside / band), s = t * t * (3 - 2 * t), i = (y * W + x) * 4;
+        im.data[i] = 128 - nx * s * 127; im.data[i + 1] = 128 - ny * s * 127; im.data[i + 2] = 128; im.data[i + 3] = 255; }
+      g.putImageData(im, 0, 0); return cv.toDataURL(); };
+    const ch = (sc, c, m) => `<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${c}"/><feColorMatrix in="d${c}" type="matrix" values="${m}" result="${c}"/>`;
+    const filt = (id, url, [a, b, c]) => `<filter id="${id}" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="${url}" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/>`
+      + ch(a, 'r', '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0') + ch(b, 'g', '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0') + ch(c, 'b', '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')
+      + '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/></filter>';
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'absolute';
+    svg.innerHTML = filt('lgx', map(440, 96, 48, 44), ['.16', '.19', '.22']) + filt('lgr', map(440, 116, 18, 30), ['.06', '.072', '.084']);
+    document.body.appendChild(svg); })();
   const I = {
     chev: '<path d="M6 9l6 6 6-6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',
@@ -54,6 +73,24 @@
     // .dark = white text over a photo, .lite = navy text over a light hero; both stay clear until the hero ends
     const solid = () => hd.classList.toggle('solid', !(hd.classList.contains('dark') || hd.classList.contains('lite')) || scrollY > (window.__heroEnd || 40));
     addEventListener('scroll', solid, { passive: true }); solid(); window.DMPhdSolid = solid;
+    // contrast check: sample what sits under the sticky header; over a dark band it flips to a dark glass with white text
+    const lum = c => { const m = c.match(/[\d.]+/g); if (!m) return null; const [r, g, b, a = 1] = m.map(Number); if (a < .5) return null;
+      const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+    // one tone per section (decided once, not per pixel): a full-bleed photo or a dark background makes it dark; data-hd="dark|light" overrides
+    let tones = new WeakMap(); const media = 'img,canvas,video,picture,[class*="bg"]';
+    const sectionTone = sec => { if (tones.has(sec)) return tones.get(sec); let dark;
+      if (sec.dataset.hd) dark = sec.dataset.hd === 'dark';
+      else { const R = sec.getBoundingClientRect(), A = R.width * Math.min(R.height, innerHeight * 1.5);
+        const photo = [...sec.querySelectorAll(media)].some(e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+          if (!/^(IMG|CANVAS|VIDEO|PICTURE)$/.test(e.tagName) && !/url\(/.test(cs.backgroundImage) && !e.querySelector('img')) return false;
+          return r.width >= R.width * .9 && r.height >= Math.min(R.height, innerHeight) * .6; });
+        let l = null; for (let e = sec; e && l == null; e = e.parentElement) l = lum(getComputedStyle(e).backgroundColor);
+        dark = photo || (l != null && l < .38); }
+      tones.set(sec, dark); return dark; };
+    let cq = false; const tone = () => { cq = false; if (!hd.classList.contains('solid')) { hd.classList.remove('inv'); return; }
+      const y = hd.offsetHeight * .6, el = document.elementsFromPoint(innerWidth / 2, y).find(e => !hd.contains(e) && !e.closest('.mega,#pal,#scrim,.pbar'));
+      const sec = el && el.closest('main>section,main>div>section,section,footer'); hd.classList.toggle('inv', !!sec && sectionTone(sec)); };
+    addEventListener('scroll', () => { if (!cq) { cq = true; requestAnimationFrame(tone); } }, { passive: true }); addEventListener('resize', () => { tones = new WeakMap(); tone(); }); addEventListener('load', tone); tone();
 
     // search palette
     const pal = $('#pal'), scrim = $('#scrim'), q = $('#q'), res = $('#res');

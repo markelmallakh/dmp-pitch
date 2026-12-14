@@ -37,7 +37,7 @@
 /* entrance */
 .hero .c>*{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .9s var(--ease-in)}
 .hero.in .c>*{opacity:1;transform:none}.hero.in .c>*:nth-child(2){transition-delay:.12s}.hero.in .c>*:nth-child(3){transition-delay:.24s}
-.psw{position:absolute;right:var(--gut);bottom:36px;z-index:3;width:440px;height:116px;display:flex;background:rgba(255,255,255,.5);backdrop-filter:blur(32px) saturate(1.6) brightness(1.08);-webkit-backdrop-filter:blur(32px) saturate(1.6) brightness(1.08);border:0;color:var(--ink);border-radius:10px;overflow:hidden;text-align:left;box-shadow:0 30px 60px -28px rgba(0,0,0,.55);opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease) .5s,transform .9s var(--ease-in) .5s}
+.psw{position:absolute;right:var(--gut);bottom:36px;z-index:3;width:440px;height:116px;display:flex;background:rgba(255,255,255,.4);backdrop-filter:blur(1px) url(#lgr) blur(6px) saturate(1.7) brightness(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(1.1);border:0;color:var(--ink);border-radius:18px;box-shadow:inset 0 1.5px 1px -.5px #fff,inset 0 14px 22px -16px rgba(255,255,255,.9),inset 0 -12px 22px -16px rgba(5,8,31,.25),0 24px 50px -20px rgba(5,8,31,.5),0 4px 12px -6px rgba(5,8,31,.25);overflow:hidden;text-align:left;box-shadow:0 30px 60px -28px rgba(0,0,0,.55);opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease) .5s,transform .9s var(--ease-in) .5s}
 .hero.in .psw{opacity:1;transform:none}
 .psw .th{width:112px;flex:none;position:relative;overflow:hidden}
 .psw .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
@@ -135,6 +135,12 @@ main>.sec{position:relative;z-index:1}main>.sec:not(.bg-soft){background:#fff}
 .acc .top .us i{width:1px;height:12px;margin:0 10px;background:rgba(255,255,255,.35)}
 .acc a.on .top .us{max-width:260px;opacity:1;transition-delay:.3s}
 #hero .c>.lbl{color:#fff;font-size:11.5px;letter-spacing:.2em;text-shadow:0 1px 12px rgba(5,8,31,.45)}
+/* project switcher: the CTA's liquid glass with a looping metal stroke */
+.psw::after{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ma),rgba(255,255,255,.1) 0deg,rgba(255,255,255,.95) 40deg,#E3CFBF 70deg,rgba(119,94,55,.5) 100deg,rgba(255,255,255,.12) 150deg,rgba(255,255,255,.1) 180deg,rgba(255,255,255,.85) 220deg,#E3CFBF 245deg,rgba(255,255,255,.12) 290deg,rgba(255,255,255,.1) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:metal 3.2s linear infinite}
+.psw .th{margin:8px 0 8px 8px;width:104px;border-radius:11px}
+@media (prefers-reduced-motion:reduce){.psw::after{animation:none}}
 </style>
 </head>
 <body data-page="home">
@@ -145,7 +151,7 @@ main>.sec{position:relative;z-index:1}main>.sec:not(.bg-soft){background:#fff}
   <div class="c">
     <span class="lbl">Deyar Misr Properties · Since 2000</span>
     <h1>Crafting Spaces<br> for Business in the<br> New Capital</h1>
-    <a class="afb gl" id="hGo" href="projects.html">Explore Project</a>
+    <a class="afb lg l" id="hGo" href="projects.html">Explore Project</a>
   </div>
   <div class="dn v" data-dn></div>
   <div class="psw" id="psw" aria-label="Featured projects">
@@ -283,6 +289,26 @@ main>.sec{position:relative;z-index:1}main>.sec:not(.bg-soft){background:#fff}
   const aio = new IntersectionObserver(es => { if (es[0].isIntersecting) { aio.disconnect(); setTimeout(() => { if (!AC.some(x => x.classList.contains('on'))) openAcc(AC[0]); }, 450); } }, { threshold: .45 });
   aio.observe($('#acc'));
 })();
+
+// glass CTA: measure the brightness of what sits behind it (sky + building render) and pick light or dark glass
+(() => { const hero = document.getElementById('hero'); const targets = () => [document.getElementById('hGo'), document.querySelector('.hd .afb')].filter(Boolean);
+  const cv = document.createElement('canvas'), W = 48, H = 12; cv.width = W; cv.height = H; const cx = cv.getContext('2d', { willReadFrequently: true });
+  const cache = {}; const img = src => cache[src] || (cache[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }));
+  const cover = (iw, ih, box) => { const s = Math.max(box.width / iw, box.height / ih); return { w: iw * s, h: ih * s, x: box.left + (box.width - iw * s) / 2, y: box.top + (box.height - ih * s) / 2 }; };
+  const tone = async btn => { const r = btn.getBoundingClientRect(); if (!r.width) return;
+    cx.clearRect(0, 0, W, H); const sx = W / r.width, sy = H / r.height;
+    const draw = (im, x, y, w, h) => cx.drawImage(im, (x - r.left) * sx, (y - r.top) * sy, w * sx, h * sy);
+    const sky = hero.querySelector(hero.classList.contains('night') ? '.sky .nit' : '.sky .day');
+    if (sky) { const u = (getComputedStyle(sky).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1]; const im = u && await img(u); const b = sky.getBoundingClientRect(); if (im) { const c = cover(im.naturalWidth, im.naturalHeight, b); draw(im, c.x, c.y, c.w, c.h); } }
+    for (const el of hero.querySelectorAll('#bld img')) { if (+getComputedStyle(el).opacity < .5 || +getComputedStyle(el.parentElement).opacity < .5) continue; const b = el.getBoundingClientRect();
+      if (b.right < r.left || b.left > r.right || b.bottom < r.top || b.top > r.bottom || !el.complete) continue; draw(el, b.left, b.top, b.width, b.height); }
+    const d = cx.getImageData(0, 0, W, H).data; let L = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const f = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; L += .2126 * f(d[i]) + .7152 * f(d[i + 1]) + .0722 * f(d[i + 2]); n++; }
+    L = n ? L / n : 0; btn.dataset.tone = L > .32 ? 'light' : 'dark'; btn.dataset.lum = L.toFixed(3); };
+  let busy = false; const run = async () => { if (busy) return; busy = true; for (const b of targets()) await tone(b); busy = false; };
+  let t; const soon = () => { clearTimeout(t); t = setTimeout(run, 120); };
+  new MutationObserver(soon).observe(hero, { attributes: true, subtree: true, attributeFilter: ['class'] }); const hdr = document.querySelector('header.hd'); hdr && new MutationObserver(soon).observe(hdr, { childList: true, attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', soon); addEventListener('load', soon); run(); })();
 </script>
 </body>
 </html>

@@ -306,7 +306,47 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 h1,h2,h3,h4,h5,h6,.tz-m h3,.big{text-wrap:balance}
 p,li,dd,dt,figcaption,figcaption *,blockquote,label,small,.lead,.note,.mt,.fine,.tz-m p{text-wrap:pretty}
 /* glow: DMP navy with a white halo, readable on bright sky and night sky alike */
-.afb.gl,.hd.dark:not(.solid):not(.menu-open) .afb{--bg:var(--navy);--fb:#fff;--ft:var(--navy);border-color:rgba(255,255,255,.28);
+.afb.gl{--bg:var(--navy);--fb:#fff;--ft:var(--navy);border-color:rgba(255,255,255,.28);
   box-shadow:0 0 0 3px rgba(255,255,255,.07),0 0 20px 0 rgba(255,255,255,.18),0 12px 32px -10px rgba(5,8,31,.55)}
-.afb.gl:hover,.hd.dark:not(.solid):not(.menu-open) .afb:hover{box-shadow:0 0 0 4px rgba(255,255,255,.1),0 0 28px 2px rgba(255,255,255,.26),0 12px 32px -10px rgba(5,8,31,.55)}
+.afb.gl:hover{box-shadow:0 0 0 4px rgba(255,255,255,.1),0 0 28px 2px rgba(255,255,255,.26),0 12px 32px -10px rgba(5,8,31,.55)}
 .afb.gl,.hd .afb{transition:transform 90ms var(--ease),background-color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+/* liquid glass CTA: lens refraction at the edges + blur, no outline; tint and text flip with the brightness behind it (data-tone set by script) */
+.afb.lg,.hd.dark:not(.solid):not(.menu-open) .afb{--bg:transparent;--tx:#fff;--fb:#fff;--ft:var(--navy);background:rgba(255,255,255,.05);border-color:transparent;
+  backdrop-filter:blur(1px) url(#lgx) blur(1.5px) saturate(1.5) brightness(.84);-webkit-backdrop-filter:blur(6px) saturate(1.5) brightness(.84);
+  box-shadow:inset 0 1.5px 1px -.5px rgba(255,255,255,.75),inset 0 10px 16px -12px rgba(255,255,255,.45),inset 0 -10px 18px -12px rgba(5,8,31,.35),inset 0 -1.5px 2px -1px rgba(255,255,255,.4),0 18px 40px -16px rgba(5,8,31,.55),0 4px 10px -6px rgba(5,8,31,.3);
+  text-shadow:0 1px 8px rgba(5,8,31,.45);transition:transform 90ms var(--ease),background-color .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease)}
+.afb.lg[data-tone=light],.hd.dark:not(.solid):not(.menu-open) .afb[data-tone=light]{--tx:var(--navy);--fb:var(--navy);--ft:#fff;background:rgba(255,255,255,.22);text-shadow:none;
+  backdrop-filter:blur(1px) url(#lgx) blur(1.5px) saturate(1.4) brightness(1.12);-webkit-backdrop-filter:blur(6px) saturate(1.4) brightness(1.12)}
+.afb.lg:hover,.hd.dark:not(.solid):not(.menu-open) .afb:hover{background:rgba(255,255,255,.1)}
+/* looping liquid-metal stroke around the glass pill */
+@property --ma{syntax:"<angle>";inherits:false;initial-value:0deg}
+.afb.lg::after,.hd.dark:not(.solid):not(.menu-open) .afb::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ma),rgba(255,255,255,.08) 0deg,rgba(255,255,255,.95) 40deg,#E3CFBF 70deg,rgba(119,94,55,.55) 100deg,rgba(255,255,255,.1) 150deg,rgba(255,255,255,.08) 180deg,rgba(255,255,255,.85) 220deg,#E3CFBF 245deg,rgba(255,255,255,.1) 290deg,rgba(255,255,255,.08) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:metal 2.4s linear infinite}
+@keyframes metal{to{--ma:360deg}}
+@media (prefers-reduced-motion:reduce){.afb.lg::after,.hd .afb::after{animation:none}}
+.afb.lg.l{--h:60px;--c:48px;--ir:6px;--px:30px;--fs:14px}
+/* sticky header: a blurry white gradient that fades into the page instead of a solid bar */
+.hd.solid:not(.menu-open){background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hd.solid:not(.menu-open)::before{opacity:1;height:calc(var(--hd) + 44px);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);
+  background:linear-gradient(rgba(255,255,255,.74),rgba(255,255,255,.5) 55%,rgba(255,255,255,0));transition:background .4s var(--ease)}
+/* sticky header CTA: the same liquid glass, tinted navy so white text holds on a light page */
+.hd.solid .afb,.hd.menu-open .afb{--bg:transparent;--tx:var(--navy);--fb:var(--navy);--ft:#fff;background:rgba(255,255,255,.28);border-color:transparent;
+  backdrop-filter:blur(1px) url(#lgx) blur(4px) saturate(1.7) brightness(1.04);-webkit-backdrop-filter:blur(10px) saturate(1.7) brightness(1.04);
+  box-shadow:inset 0 1.5px 1px -.5px #fff,inset 0 10px 16px -12px rgba(255,255,255,.9),inset 0 -10px 18px -12px rgba(21,31,109,.18),inset 0 0 0 1px rgba(21,31,109,.08),0 12px 28px -14px rgba(14,20,80,.35),0 2px 6px -3px rgba(14,20,80,.18)}
+.hd.solid .afb:hover,.hd.menu-open .afb:hover{background:rgba(255,255,255,.42)}
+.hd.solid .afb::after,.hd.menu-open .afb::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ma),rgba(21,31,109,.1) 0deg,rgba(21,31,109,.55) 40deg,#775E37 70deg,#E3CFBF 100deg,rgba(21,31,109,.1) 150deg,rgba(21,31,109,.1) 180deg,rgba(21,31,109,.5) 220deg,#775E37 245deg,rgba(21,31,109,.1) 290deg,rgba(21,31,109,.1) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:metal 2.4s linear infinite}
+/* header over a dark band (set by the contrast check): dark blurred glass, white text and logo, clear glass CTA */
+.hd.solid.inv:not(.menu-open){color:#fff}
+.hd.solid.inv:not(.menu-open)::before{background:linear-gradient(rgba(8,12,38,.6),rgba(8,12,38,.38) 55%,rgba(8,12,38,0))}
+.hd.solid.inv:not(.menu-open) .logo .lw{display:block}.hd.solid.inv:not(.menu-open) .logo .lb{display:none}
+.hd.solid.inv:not(.menu-open) nav>a:hover,.hd.solid.inv:not(.menu-open) nav>button:hover,.hd.solid.inv:not(.menu-open) nav>.cur,.hd.solid.inv:not(.menu-open) .ib:hover{background:rgba(255,255,255,.14);color:#fff}
+.hd.solid.inv:not(.menu-open) .afb{--tx:#fff;--fb:#fff;--ft:var(--navy);background:rgba(255,255,255,.08);text-shadow:0 1px 8px rgba(5,8,31,.4);
+  backdrop-filter:blur(1px) url(#lgx) blur(4px) saturate(1.5) brightness(.88);-webkit-backdrop-filter:blur(10px) saturate(1.5) brightness(.88);
+  box-shadow:inset 0 1.5px 1px -.5px rgba(255,255,255,.7),inset 0 10px 16px -12px rgba(255,255,255,.4),inset 0 -10px 18px -12px rgba(5,8,31,.35),0 12px 28px -14px rgba(5,8,31,.5)}
+.hd.solid.inv:not(.menu-open) .afb::after{background:conic-gradient(from var(--ma),rgba(255,255,255,.08) 0deg,rgba(255,255,255,.95) 40deg,#E3CFBF 70deg,rgba(119,94,55,.55) 100deg,rgba(255,255,255,.1) 150deg,rgba(255,255,255,.08) 180deg,rgba(255,255,255,.85) 220deg,#E3CFBF 245deg,rgba(255,255,255,.1) 290deg,rgba(255,255,255,.08) 360deg)}
+.hd.solid.inv:not(.menu-open) .afb:hover{background:rgba(255,255,255,.16)}
