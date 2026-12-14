@@ -7,7 +7,7 @@
 <meta name="description" content="Deyar Misr Properties builds retail, clinic and office buildings in Downtown and the N30 District of the New Administrative Capital.">
 <meta name="theme-color" content="#151F6D">
 <link rel="icon" href="assets/brand/logo-blue.png">
-<link rel="stylesheet" href="css/dmp.css">
+<link rel="stylesheet" href="css/dmp.css?v=202612141646">
 <style>
 /* hero (Figma "hero"): photo sky by day and night, the project's real day / night render in front, white copy on the left */
 .hero{height:100vh;min-height:640px;color:#fff}
@@ -143,6 +143,10 @@ main>.sec{position:relative;z-index:1}main>.sec:not(.bg-soft){background:#fff}
 .psw .ar svg{stroke:#fff}
 .psw .pg i{background:rgba(255,255,255,.85)}
 .psw :focus-visible{outline-color:#fff}
+/* switcher arrows: hover sweeps in white glass with a navy arrow */
+.psw .ar button::before{background:rgba(255,255,255,.45)}
+.psw .ar button::after{background:rgba(255,255,255,.94)}
+.psw .ar button:hover svg,.psw .ar button:focus-visible svg{stroke:var(--navy)}
 /* project switcher: the CTA's liquid glass with a looping metal stroke */
 .psw::after{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;padding:1.5px;pointer-events:none;
   background:conic-gradient(from var(--ma),rgba(255,255,255,.1) 0deg,rgba(255,255,255,.95) 40deg,#E3CFBF 70deg,rgba(119,94,55,.5) 100deg,rgba(255,255,255,.12) 150deg,rgba(255,255,255,.1) 180deg,rgba(255,255,255,.85) 220deg,#E3CFBF 245deg,rgba(255,255,255,.12) 290deg,rgba(255,255,255,.1) 360deg);
@@ -227,10 +231,10 @@ main>.sec{position:relative;z-index:1}main>.sec:not(.bg-soft){background:#fff}
 </main>
 <footer class="ft"></footer>
 
-<script src="js/data.js"></script>
-<script src="js/site.js"></script>
-<script src="js/footer.js"></script>
-<script src="js/sky.js"></script>
+<script src="js/data.js?v=202612141646"></script>
+<script src="js/site.js?v=202612141646"></script>
+<script src="js/footer.js?v=202612141646"></script>
+<script src="js/sky.js?v=202612141646"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s), P = DMP.projects, ic = DMPicon;
